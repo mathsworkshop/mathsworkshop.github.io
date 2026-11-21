@@ -26,7 +26,7 @@ $$(1+2y)\frac{dy}{dx} = x \implies (1+2y)dy = x\,dx.$$
 **Integration.**
 $$\int (1+2y)\,dy = \int x\,dx \implies y + y^2 = \frac{x^2}{2} + C.$$
 
-**Initial condition.** With $y(0)=0$:
+**Initial condition.** With $y(0)=0$ :
 $$0 + 0 = 0 + C \implies C=0.$$
 
 **Implicit solution.**
@@ -441,7 +441,7 @@ title: Complex eigenvalues
 category: calculus/differential-equations/linear-systems
 level: l3
 difficulty: 4
-tags: complex eigenvalues, real solutions, coefficients indéterminés
+tags: complex eigenvalues, real solutions, coefficients indÃ©terminÃ©s
 date: 2026-11-02
 ---
 
