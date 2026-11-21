@@ -2251,32 +2251,6 @@ $$\divisibility=2^2\cdot3^2=4\cdot9=36.$$
 
 **Remark.** This is the maximum number of identical bags one can form with $540$ red, $468$ green, and $396$ yellow candies.
 
-@@@ divisibility-linear-equation-two-variables.md
----
-title: Solving $ax+by=c$
-category: number/eqts
-level: l1
-difficulty: 4
-tags: Diophantine equation, Bézout, solvability criterion
-date: 2026-11-02
----
-
-## Statement
-
-Let $a,b,c$ be integers with $a,b$ not both zero. Show that $ax+by=c$ has integer solutions if and only if $\divisibility(a,b)\mid c$.
-
-## Hint
-
-For the forward direction, note that $\divisibility(a,b)$ divides every linear combination. For the converse, use Bézout.
-
-## Solution
-
-**Necessity.** If $ax+by=c$ and $d=\divisibility(a,b)$, then $d\mid a$ and $d\mid b$, so $d\mid ax+by=c$.
-
-**Sufficiency.** Suppose $d\mid c$, say $c=dq$. By Bézout, there exist $u,v$ with $au+bv=d$. Multiplying by $q$:
-$$a(uq)+b(vq)=dq=c.$$
-So $(x,y)=(uq,vq)$ is a solution.
-
 @@@ divisibility-prime-divisor-property.md
 ---
 title: A prime divisor property
