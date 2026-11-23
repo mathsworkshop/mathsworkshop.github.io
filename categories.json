@@ -505,12 +505,6 @@
           "description": "Groups, Subgroups, cyclic groups, Definition and Examples.",
           "subcategories": []
         },
-              {
-          "id": "group-basics",
-          "name": "The basics",
-          "description": "Groups, Subgroups, cyclic groups, Definition and Examples.",
-          "subcategories": []
-        },
              {
           "id": "homomorphisms-quotients",
           "name": "Group homomorphisms and quotient group",
