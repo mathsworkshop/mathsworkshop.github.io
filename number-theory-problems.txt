@@ -5599,7 +5599,7 @@ Suppose $ae^2+be+c=0$ with $a,b,c\in\mathbb{Q}$, not all zero. Use the series ex
 
 ## Solution
 
-The proof is in some sense a generalization of the demonstration of the irrationality of $e$ from its expression as a series. Suppose $ae^2 + be + c = 0$, where $a, b, c$ are three integers not all zero. Denoting by $f$ the function $f : x \mapsto ae^x + ce^{-x}$, this implies that $f(1)$ is an integer. We shall prove that this last assertion is absurd.
+Suppose $ae^2 + be + c = 0$, where $a, b, c$ are three integers not all zero. Denoting by $f$ the function $f : x \mapsto ae^x + ce^{-x}$, this implies that $f(1)=-b$ is an integer. We shall prove that this last assertion is absurd.
 
 Taylor's theorem with Lagrange remainder applied to $f$ gives
 $$\forall n \in \mathbb{N}^*, \exists \theta_n \in \,]0, 1[, \quad f(1) = f(0) + \frac{f'(0)}{1!} + \dots + \frac{f^{(n-1)}(0)}{(n-1)!} + \frac{f^{(n)}(\theta_n)}{n!}.$$
