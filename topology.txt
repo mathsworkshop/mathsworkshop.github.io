@@ -42,33 +42,6 @@ so $y\in(a,b)$. Hence $(x-\varepsilon,x+\varepsilon)\subset(a,b)$.
 
 **Remark.** The same $\varepsilon$ cannot be chosen uniformly: for $(0,1)$ the admissible $\varepsilon$ at the point $x$ tends to $0$ as $x\to0$ or $x\to1$. That is why an open set can fail to be "uniformly" open, and why the distinction between open and closed intervals matters in analysis.
 
-@@@ topology-R-open-ball.md
----
-title: Open balls in ℝ
-category: topology/topology-of-r/r-open-closed
-level: l1
-difficulty: 1
-order: 2
-tags: open ball, interval, topology
-date: 2026-11-03
----
-
-## Statement
-
-For $a\in\mathbb{R}$ and $r>0$, describe the open ball $B(a,r)$ and show it is an open set.
-
-## Hint
-
-$B(a,r)=\{x:|x-a|<r\}=]a-r,a+r[$.
-
-## Solution
-
-**Identification.** $B(a,r)$ is the open interval $]a-r,a+r[$.
-
-**Openness.** Every point of $]a-r,a+r[$ has a small ball around it contained in $]a-r,a+r[$ (previous exercise).
-
-**Conclusion.** Open balls are open sets; they are the building blocks of the topology of $\mathbb{R}$.
-
 @@@ topology-R-closed-definition.md
 ---
 title: Closed sets
