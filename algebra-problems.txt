@@ -7014,7 +7014,9 @@ Use the homomorphism property $f(ab)=f(a)f(b)$.
 
 **2.** $f(g)f(g^{-1})=f(gg^{-1})=f(e)=e'$, so $f(g^{-1})=f(g)^{-1}$.
 
-**3.** $\ker f=\{g:f(g)=e'\}$. It contains $e$ (by 1). If $a,b\in\ker f$: $f(ab^{-1})=f(a)f(b)^{-1}=e'(e')^{-1}=e'$, so $ab^{-1}\in\ker f$. Subgroup (by the subgroup criterion).
+**3.** $\ker f=\{g:f(g)=e'\}$. It contains $e$ (by 1). If $a,b\in\ker f$ then 
+$$ f(ab^{-1})=f(a)f(b)^{-1}=e'(e')^{-1}=e', $$
+so $ab^{-1}\in\ker f$. Subgroup (by the subgroup criterion).
 
 **4.** $\operatorname{Im} f=\{f(g):g\in G\}$ is nonempty (it contains $e'$). If $f(a),f(b)\in\operatorname{Im} f$, then $f(a)f(b)^{-1}=f(ab^{-1})\in\operatorname{Im} f$. Subgroup.
 
@@ -7082,7 +7084,8 @@ For the forward direction, use $f(e)=e'$. For the converse, assume $f(a)=f(b)$.
 
 **If injective.** If $g\in\ker f$, then $f(g)=e'=f(e)$, so $g=e$ by injectivity. Hence $\ker f=\{e\}$.
 
-**Conversely.** Suppose $\ker f=\{e\}$. If $f(a)=f(b)$, then $f(ab^{-1})=f(a)f(b)^{-1}=e'$, so $ab^{-1}\in\ker f=\{e\}$, i.e. $a=b$. So $f$ is injective.
+**Conversely.** Suppose $\ker f=\{e\}$. If $f(a)=f(b)$, then $$ f(ab^{-1})=f(a)f(b)^{-1}=e', $$
+so $ab^{-1}\in\ker f=\{e\}$, i.e. $a=b$. So $f$ is injective.
 
 **Conclusion.** $f$ is injective iff its kernel is trivial.
 
@@ -7175,7 +7178,9 @@ Show $Z(G)$ is a subgroup and that it commutes with all elements by definition.
 
 ## Solution
 
-**Subgroup.** $e\in Z(G)$ trivially. If $g_1,g_2\in Z(G)$ and $h\in G$: $(g_1g_2)h=g_1(g_2h)=g_1(hg_2)=(g_1h)g_2=(hg_1)g_2=h(g_1g_2)$. So $g_1g_2\in Z(G)$. If $g\in Z(G)$, then $gh=hg$ for all $h$; multiplying on both sides by $g^{-1}$ gives $hg^{-1}=g^{-1}h$, so $g^{-1}\in Z(G)$.
+**Subgroup.** $e\in Z(G)$ trivially. If $g_1,g_2\in Z(G)$ and $h\in G$ then
+$$ (g_1g_2)h=g_1(g_2h)=g_1(hg_2)=(g_1h)g_2=(hg_1)g_2=h(g_1g_2). $$ 
+ So $g_1g_2\in Z(G)$. If $g\in Z(G)$, then $gh=hg$ for all $h$; multiplying on both sides by $g^{-1}$ gives $hg^{-1}=g^{-1}h$, so $g^{-1}\in Z(G)$.
 
 **Abelian.** By definition, elements of $Z(G)$ commute with every element of $G$, in particular with each other.
 
@@ -7198,7 +7203,9 @@ date: 2026-11-03
 
 ## Statement
 
-Let $H$ be a subgroup of $G$. The normalizer of $H$ is $N_G(H)=\{g\in G:gHg^{-1}=H\}$. Show that $N_G(H)$ is a subgroup of $G$ containing $H$, that $H\triangleleft N_G(H)$, and that $H\triangleleft G$ iff $N_G(H)=G$.
+Let $H$ be a subgroup of $G$. The normalizer of $H$ is 
+$$ N_G(H)=\{g\in G:gHg^{-1}=H\}. $$
+ Show that $N_G(H)$ is a subgroup of $G$ containing $H$, that $H\triangleleft N_G(H)$, and that $H\triangleleft G$ iff $N_G(H)=G$.
 
 ## Hint
 
@@ -7208,7 +7215,9 @@ Show $N_G(H)$ is closed under product and inverse.
 
 **Contains $H$.** For $h\in H$, $hHh^{-1}=H$ (as $H$ is a subgroup), so $h\in N_G(H)$.
 
-**Subgroup.** If $g_1,g_2\in N_G(H)$: $(g_1g_2)H(g_1g_2)^{-1}=g_1(g_2Hg_2^{-1})g_1^{-1}=g_1Hg_1^{-1}=H$, so $g_1g_2\in N_G(H)$. And $gHg^{-1}=H$ implies $H=g^{-1}Hg$, so $g^{-1}\in N_G(H)$. The identity is in $N_G(H)$.
+**Subgroup.** If $g_1,g_2\in N_G(H)$ then 
+$$ (g_1g_2)H(g_1g_2)^{-1}=g_1(g_2Hg_2^{-1})g_1^{-1}=g_1Hg_1^{-1}=H, $$
+ so $g_1g_2\in N_G(H)$. And $gHg^{-1}=H$ implies $H=g^{-1}Hg$, so $g^{-1}\in N_G(H)$. The identity is in $N_G(H)$.
 
 **Normal in the normalizer.** By definition every element of $N_G(H)$ normalises $H$, so $H\triangleleft N_G(H)$; and $N_G(H)$ is the largest subgroup of $G$ in which $H$ is normal.
 
@@ -7242,7 +7251,8 @@ $$g'h'=gn_1hn_2=gh\,(h^{-1}n_1h)\,n_2=gh\,n_3,\qquad n_3=(h^{-1}n_1h)n_2\in N,$$
 because $h^{-1}n_1h\in N$ by normality. So $g'h'\in ghN$, hence $g'h'N=ghN$.
 
 **Group axioms.**
-- Associativity is inherited from $G$: $((gN)(hN))(kN)=ghkN=(gN)((hN)(kN))$.
+- Associativity is inherited from $G$: 
+$$((gN)(hN))(kN)=ghkN=(gN)((hN)(kN)). $$
 - Identity: $N=eN$, since $(eN)(gN)=gN=(gN)(eN)$.
 - Inverse: $(gN)(g^{-1}N)=eN$, so $(gN)^{-1}=g^{-1}N$.
 
@@ -7341,7 +7351,10 @@ The group axioms hold component-wise. For (3), $(g,h)^m=(g^m,h^m)$ is trivial if
 
 **1.** Closure, associativity, identity $(e_G,e_H)$, inverse $(g^{-1},h^{-1})$ all hold component-wise. So $|G\times H|=|G||H|$ and $|\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/3\mathbb{Z}|=6$.
 
-**2.** The projection $p_1(g,h)=g$ satisfies $p_1((g,h)(g',h'))=gg'=p_1(g,h)p_1(g',h')$; same for $p_2$. $\{e\}\times H=\ker p_1$ and $G\times\{e\}=\ker p_2$ are kernels of homomorphisms, hence normal.
+**2.** -The projection $p_1(g,h)=g$ satisfies 
+$$ p_1((g,h)(g',h'))=gg'=p_1(g,h)p_1(g',h'); $$
+ same for $p_2$.
+ - We have $\{e\}\times H=\ker p_1$ and $G\times\{e\}=\ker p_2$ are kernels of homomorphisms, hence normal.
 
 **3.** $(g,h)^m=(e,e)$ iff $g^m=e$ and $h^m=e$ iff $\operatorname{ord}(g)\mid m$ and $\operatorname{ord}(h)\mid m$ iff $\operatorname{lcm}(\operatorname{ord}g,\operatorname{ord}h)\mid m$. The smallest such $m$ is the lcm.
 
