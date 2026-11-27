@@ -6582,7 +6582,7 @@ Replace product by sum, $a^n$ by $na$, $a^{-1}$ by $-a$, and $e$ by $0$.
 
 @@@ groups-order-of-an-element.md
 ---
-title: Order of an element, and the order of in ℤ/nℤ
+title: Order of an element in ℤ/nℤ
 category: algebra/groups/group-basics
 level: lycee
 difficulty: 2
