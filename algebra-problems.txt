@@ -519,7 +519,7 @@ Assume $a\ge b\ge c$ and factor the expression.
 
 **Factorisation.** For $r=1$, the expression is
 $$a(a-b)(a-c)+b(b-c)(b-a)+c(c-a)(c-b).$$
-Note $b(b-c)(b-a)=-b(b-c)(a-b)$, so the first two terms group as $(a-b)[a(a-c)-b(b-c)]=(a-b)(a-b)(a+b-c)=(a-b)^2(a+b-c)$.
+Note $b(b-c)(b-a)=-b(b-c)(a-b)$, so the first two terms  as $(a-b)[a(a-c)-b(b-c)]=(a-b)(a-b)(a+b-c)=(a-b)^2(a+b-c)$.
 The third term is $c(c-a)(c-b)=c(a-c)(b-c)\ge0$.
 So the total is $(a-b)^2(a+b-c)+c(a-c)(b-c)\ge0$ (since $a+b-c\ge0$ and the rest is $\ge0$).
 
@@ -6582,7 +6582,7 @@ Replace product by sum, $a^n$ by $na$, $a^{-1}$ by $-a$, and $e$ by $0$.
 
 @@@ groups-order-of-an-element.md
 ---
-title: Order of an element in ℤ/nℤ
+title: Order of an element, and the order of $\bar k$ in $\mathbb{Z}/n\mathbb{Z}$
 category: algebra/groups/group-basics
 level: lycee
 difficulty: 2
@@ -6605,15 +6605,14 @@ The order of $\bar k$ is the smallest $m\ge1$ with $mk\equiv0\pmod n$. For (2) s
 
 **1.** The order of $\bar k$ is the smallest $m\ge1$ with $mk\equiv0\pmod8$.
 - $\bar 0$: order $1$.
-- $\bar 1$: $8\cdot1\equiv0$, order $8$.
-- $\bar 2$: $4\cdot2=8\equiv0$, order $4$.
+- $\bar 1$: $8\cdot1\equiv0$ and $m \cdot 1\not\equiv0$ for $1 \leq m \leq 7$. Hence order of $\bar 1$ is $8$.
+- $\bar 2$: $4\cdot2=8\equiv0$ and $m \cdot 1\not\equiv0$ for $1 \leq m \leq 3$. Hence order of $\bar 2$ is $4$.
 - $\bar 3$: order $8$.
 - $\bar 4$: $2\cdot4=8\equiv0$, order $2$.
 - $\bar 5$: order $8$.
 - $\bar 6$: $4\cdot6=24\equiv0$, order $4$.
 - $\bar 7$: order $8$.
 
-Orders: $1,8,4,8,2,8,4,8$.
 
 **2.** Let $d=\gcd(k,n)$, $k=dk'$, $n=dn'$ with $\gcd(k',n')=1$. Then
 $$n\mid mk\iff dn'\mid mdk'\iff n'\mid mk'\iff n'\mid m,$$
@@ -6779,7 +6778,7 @@ date: 2026-11-03
 
 ## Statement
 
-State and prove Lagrange's theorem: if $G$ is a finite group and $H$ is a subgroup, then $|H|$ divides $|G|$.
+Prove Lagrange's theorem: if $G$ is a finite group and $H$ is a subgroup of $G$, then $|H|$ divides $|G|$.
 
 ## Hint
 
@@ -6883,7 +6882,7 @@ For (1) let $m$ be the smallest positive integer with $g^m\in H$ and use the div
 
 **1.** Let $H$ be a subgroup. If $H=\{e\}$ it is cyclic. Otherwise let $m\ge1$ be the smallest exponent with $g^m\in H$ (it exists since $g^n=e$ and some $g^k\in H$ with $k\ge1$). Let $g^k\in H$ with $k\in\mathbb{Z}$ and write $k=qm+r$, $0\le r<m$. Then $g^r=g^k(g^m)^{-q}\in H$, so $r=0$ by minimality of $m$. Thus $H=\langle g^m\rangle$.
 
-**2.** Since $g^n=e\in H$, the same division argument shows $m\mid n$ (write $n=qm+r$: $g^r\in H$ forces $r=0$). The element $g^m$ has order $n/m$, so $|H|=n/m$. Hence a subgroup of order $d$ equals $\langle g^m\rangle$ with $m=n/d$.
+**2.** Since $g^n=e\in H$, the same division argument  used in the last question shows $m\mid n$ (write $n=qm+r$: $g^r\in H$ forces $r=0$). The element $g^m$ has order $n/m$, so $|H|=n/m$. Hence a subgroup of order $d$ equals $\langle g^m\rangle$ with $m=n/d$.
 
 *Existence.* For $d\mid n$, $g^{n/d}$ has order $d$ (by the formula $n/\gcd(n/d,n)=d$), so $\langle g^{n/d}\rangle$ is a subgroup of order $d$.
 
@@ -6893,7 +6892,7 @@ For (1) let $m$ be the smallest positive integer with $g^m\in H$ and use the div
 
 @@@ groups-subgroup-lattice-cyclic.md
 ---
-title: Subgroup lattices of ℤ/6ℤ and ℤ/12ℤ
+title: Subgroup lattices of $\mathbb{Z}/6\mathbb{Z}$ and $\mathbb{Z}/12\mathbb{Z}$
 category: algebra/groups/group-basics
 level: l1
 difficulty: 3
@@ -6927,6 +6926,31 @@ $H_1=\{\bar0\}$, $H_2=\{\bar0,\bar6\}$, $H_3=\{\bar0,\bar4,\bar8\}$, $H_4=\langl
 $H_d\subseteq H_e$ iff $d\mid e$. So the comparable pairs are the divisibility pairs; for instance $H_2\subset H_4$, $H_2\subset H_6$, $H_3\subset H_6$, but $H_4$ and $H_6$ are incomparable, as are $H_2,H_3$ and $H_3,H_4$.
 
 **Remark.** The subgroup lattice of $\mathbb{Z}/n\mathbb{Z}$ is isomorphic to the lattice of divisors of $n$ under divisibility.
+
+@@@ an-element-own-inverse.md
+---
+title: An element is its own inverse
+category: algebra/groups/group-basics
+level: l1
+difficulty: 2
+order: 13
+tags: finite group, inverse, identity element, pairing argument
+date: 2026-11-27
+---
+
+## Statement
+
+Let $G$ be a finite group whose identity element is denoted by $e$. Suppose that the cardinality of $G$ is even. Prove that there exists $x \in G$ with $x \neq e$ such that $x = x^{-1}$.
+
+## Hint
+
+Group the elements with their inverse $F_x = \{x, x^{-1}\}$ and note that $F_x$ and $F_y$ are either distinct or identical.
+
+## Solution
+
+For $x \in G$, let us denote $F_x = \{x, x^{-1}\}$. Then it is easy to see that for all $x, y \in G$, either $F_x = F_y$ or $F_x \cap F_y = \emptyset$. Indeed, if $x = y^{-1}$, then $x^{-1} = y$ and we indeed have $F_x = F_y$. $G$ can then be written as the disjoint union of all the distinct $F_x$. At least one of these $F_x$ has cardinality 1: namely $F_e$. If all the $F_x$ had cardinality 2 when $x \neq e$, then the cardinality of $G$ would be odd, and this contradicts the hypothesis. Therefore, there is $x \in G$ such that $x \neq e$ and $x = x^{-1}$.
+
+**Remark.** Cauchy's Theorem states: If a prime number $p$ divides the order of a finite group $G$, then $G$ must contain an element of order $p$. This problem this is precisely the case of Cauchy's Theorem when $p=2$.
 
 @@@ groups-homomorphism-basic.md
 ---
