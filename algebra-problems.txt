@@ -6582,7 +6582,7 @@ Replace product by sum, $a^n$ by $na$, $a^{-1}$ by $-a$, and $e$ by $0$.
 
 @@@ groups-order-of-an-element.md
 ---
-title: Order of an element, and the order of $\bar k$ in $\mathbb{Z}/n\mathbb{Z}$
+title: Order of an element, and the order of in ℤ/nℤ
 category: algebra/groups/group-basics
 level: lycee
 difficulty: 2
@@ -6892,7 +6892,7 @@ For (1) let $m$ be the smallest positive integer with $g^m\in H$ and use the div
 
 @@@ groups-subgroup-lattice-cyclic.md
 ---
-title: Subgroup lattices of $\mathbb{Z}/6\mathbb{Z}$ and $\mathbb{Z}/12\mathbb{Z}$
+title: Subgroup lattices of ℤ/6ℤ and ℤ/12ℤ
 category: algebra/groups/group-basics
 level: l1
 difficulty: 3
