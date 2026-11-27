@@ -6952,6 +6952,39 @@ For $x \in G$, let us denote $F_x = \{x, x^{-1}\}$. Then it is easy to see that 
 
 **Remark.** Cauchy's Theorem states: If a prime number $p$ divides the order of a finite group $G$, then $G$ must contain an element of order $p$. This problem this is precisely the case of Cauchy's Theorem when $p=2$.
 
+
+@@@ intersections-subgroups-coprime-order.md
+---
+title: Intersections of subgroups of coprime or prime order
+category: algebra/groups/group-basics
+level: l1
+difficulty: 3
+order: 14
+tags: subgroup intersection, Lagrange's theorem, coprime orders, prime order
+date: 2026-11-27
+---
+
+## Statement
+
+Let $H$ and $K$ be two finite subgroups of $G$ of orders respectively $n$ and $m$. Show that
+
+1. If $n$ and $m$ are coprime, then $H \cap K = \{e\}$.
+2. If $n = m$ is a prime number, then either $H \cap K = \{e\}$, or $H = K$.
+
+## Hint
+
+Use Lagrange's Theorem: the order of a subgroup divides the order of the group. Consider the order of the intersection $H \cap K$, which is a subgroup of both $H$ and $K$.
+
+## Solution
+
+Since $H \cap K$ is a subgroup of $H$ and of $K$, by Lagrange's Theorem its order divides both $|H| = n$ and $|K| = m$.
+
+1. **If $n$ and $m$ are coprime:** The only common divisor of $n$ and $m$ is $1$. Thus $|H \cap K| = 1$, which means $H \cap K = \{e\}$.
+
+2. **If $n = m = p$ is prime:** The order of $H \cap K$ must divide $p$. Since $p$ is prime, $|H \cap K|$ is either $1$ or $p$.
+   - If $|H \cap K| = 1$, then $H \cap K = \{e\}$.
+   - If $|H \cap K| = p$, then since $H \cap K \subseteq H$ and both have $p$ elements, we must have $H \cap K = H$. Similarly, $H \cap K = K$. Therefore, $H = K$.
+
 @@@ groups-homomorphism-basic.md
 ---
 title: Group homomorphisms
