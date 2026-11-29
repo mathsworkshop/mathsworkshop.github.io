@@ -7574,38 +7574,928 @@ Total $1+8+3=12$.
 
 **Conclusion.** $A_4$ has subgroups of orders $1,2,3,4,12$ but none of order $6$: Lagrange's theorem has no converse in general.
 
-@@@ groups-dihedral.md
+@@@ groups-dihedral-basics.md
 ---
-title: The dihedral group
+title: Basic properties and group presentation
 category: algebra/groups/concrete-groups
 level: l1
 difficulty: 4
 order: 30
-tags: dihedral group, symmetries, presentation
+tags: dihedral group, presentation, normal form
 date: 2026-11-03
 ---
 
 ## Statement
 
-For $n\ge3$ let $D_n$ be the group of symmetries of a regular $n$-gon with vertices $v_0,\dots,v_{n-1}$ in cyclic order (the permutations of the vertices that preserve adjacency).
+Let
+$$D_n=\langle r,s\mid r^n=e,\ s^2=e,\ srs=r^{-1}\rangle.$$
 
-1. Show that $|D_n|=2n$.
-2. Describe its elements using a rotation $r$ of order $n$ and a reflection $s$ of order $2$, and show $srs^{-1}=r^{-1}$.
-3. Show that the rotations form a normal cyclic subgroup of index $2$, and that $D_3\cong S_3$.
+1. Prove that every element of $D_n$ can be written in one of the forms
+$$r^k\quad\text{or}\quad sr^k,\qquad 0\le k<n.$$
+2. Prove that these $2n$ elements are distinct.
+3. Deduce that $|D_n|=2n$.
+4. Show that
+$$sr^k=r^{-k}s.$$
+5. Establish the multiplication formula
+$$(r^i s^\varepsilon)(r^j s^\delta)=r^{i+(-1)^\varepsilon j}s^{\varepsilon+\delta},$$
+where the exponents of $r$ are taken modulo $n$, and those of $s$ modulo $2$.
+6. Prove that $D_n$ is non-abelian for $n\ge 3$.
 
 ## Hint
 
-A symmetry is determined by the images of $v_0$ and $v_1$. For $D_3$, compare orders and use the action on the three vertices.
+For (1), use $sr=r^{-1}s$ to push every $s$ to the left. For (2), let $D_n$ act faithfully on a regular $n$-gon: $r:i\mapsto i+1$ and $s:i\mapsto -i$ (mod $n$). For (5), apply (4) to $s^\varepsilon r^j$.
 
 ## Solution
 
-**1.** A symmetry is a permutation $\pi$ of the vertices with $v_i\sim v_j\Rightarrow\pi(v_i)\sim\pi(v_j)$. The image of $v_0$ can be any of the $n$ vertices; the image of $v_1$ must be adjacent to it ($2$ choices); and then the images of $v_2,v_3,\dots$ are forced one after another (each $v_{k+1}$ must be the neighbour of $\pi(v_k)$ other than $\pi(v_{k-1})$). So $|D_n|\le2n$. On the other hand there are $n$ rotations $r^k$ ($r:v_i\mapsto v_{i+1}$) and $n$ reflections $sr^k$ ($s:v_i\mapsto v_{-i}$), which are $2n$ distinct symmetries (the rotations preserve the cyclic orientation, the reflections reverse it). Hence $|D_n|=2n$.
+**1. Normal form.** Every word in $r,s$ can be reduced to the form $r^k$ or $sr^k$ by repeatedly using $sr=r^{-1}s$ to move all $s$'s to the left. Inductively, $sr^k=r^{-k}s$, so any word becomes $r^a s^\varepsilon$ with $\varepsilon\in\{0,1\}$; then $r^a s^\varepsilon$ equals $r^a$ if $\varepsilon=0$ and $sr^{-a}$ if $\varepsilon=1$.
 
-**2.** $r$ has order $n$ and $s$ has order $2$. Both $srs^{-1}$ and $r^{-1}$ send $v_i$ to $v_{i-1}$ (indeed $srs^{-1}(v_i)=sr(v_{-i})=s(v_{-i+1})=v_{i-1}$), so $srs=r^{-1}$. Every element is $r^k$ or $sr^k$ with $0\le k<n$, and $D_n=\langle r,s\mid r^n=s^2=e,\ srs=r^{-1}\rangle$.
+**2. Distinctness.** Use the faithful action on a regular $n$-gon with vertices $0,\dots,n-1$: $r$ acts as $i\mapsto i+1\pmod n$ and $s$ as $i\mapsto -i\pmod n$. The rotations $r^k$ ($0\le k<n$) are distinct (they move $0$ to $k$), and the reflections $sr^k$ ($0\le k<n$) are distinct (they fix $k/2$). A rotation never equals a reflection (a rotation fixes no vertex when $n\ge3$; actually $r^k$ fixes a vertex iff $k=0$, and $r^0=e$ is not a reflection). Hence all $2n$ elements are distinct.
 
-**3.** $R=\langle r\rangle$ is cyclic of order $n$, hence of index $2$ in $D_n$, hence normal. For $n=3$ the action of $D_3$ on the three vertices gives a homomorphism $D_3\to S_3$ which is injective (a symmetry fixing all vertices is the identity); both groups have order $6$, so it is an isomorphism.
+**3.** From (1) and (2), $|D_n|=2n$.
 
-**Conclusion.** $|D_n|=2n$, $D_n$ is non-abelian for $n\ge3$ ($srs^{-1}=r^{-1}\ne r$), and $D_3\cong S_3$.
+**4.** By induction on $k$: $sr^0=s=r^0s$. If $sr^k=r^{-k}s$, then
+$$sr^{k+1}=(sr^k)r=r^{-k}sr=r^{-k}r^{-1}s=r^{-(k+1)}s.$$
+
+**5.** Using $sr^j=r^{-j}s$:
+\begin{align*}
+(r^i s^\varepsilon)(r^j s^\delta)
+&=r^i(s^\varepsilon r^j)s^\delta
+=r^i r^{(-1)^\varepsilon j}s^\varepsilon s^\delta\\
+&=r^{i+(-1)^\varepsilon j}s^{\varepsilon+\delta}.
+\end{align*}
+
+**6.** For $n\ge3$, $rs=sr^{-1}\neq sr$ since $r\neq r^{-1}$ (as $r^2\neq e$). Hence $D_n$ is non-abelian.
+
+**Conclusion.** $D_n$ has exactly $2n$ elements, each uniquely of the form $r^k$ or $sr^k$ with $0\le k<n$; the relation $sr^k=r^{-k}s$ gives the multiplication law, and $D_n$ is non-abelian for $n\ge3$.
+
+@@@ groups-dihedral-d3-full.md
+---
+title: The dihedral group $D_3$ in full detail
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 31
+tags: dihedral group, S3, multiplication table, conjugacy classes, subgroups, center
+date: 2026-11-03
+---
+
+## Statement
+
+Consider
+$$D_3=\langle r,s\mid r^3=s^2=e,\ srs=r^{-1}\rangle.$$
+
+1. List all elements of $D_3$.
+2. Construct its multiplication table.
+3. Determine the order of each element.
+4. Find all elements of order $2$ and order $3$.
+5. Show that $D_3$ is isomorphic to the symmetric group $S_3$.
+6. Find an explicit isomorphism between $D_3$ and $S_3$.
+7. Determine the conjugacy classes of $D_3$.
+8. Determine all subgroups of $D_3$.
+9. Identify all normal subgroups of $D_3$.
+10. Determine the center $Z(D_3)$.
+
+## Hint
+
+The elements are $\{e,r,r^2,s,sr,sr^2\}$. Use $sr^k=r^{-k}s$ for the table. For the isomorphism, send $r\mapsto(1\,2\,3)$, $s\mapsto(1\,2)$. A subgroup of index $2$ is normal; the center consists of elements commuting with both $r$ and $s$.
+
+## Solution
+
+**1.** The elements are $D_3=\{e,r,r^2,s,sr,sr^2\}$.
+
+**2. Multiplication table.**
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|cccccc}
+$\cdot$ & $e$ & $r$ & $r^2$ & $s$ & $sr$ & $sr^2$\\\hline
+$e$  & $e$  & $r$  & $r^2$ & $s$  & $sr$  & $sr^2$\\
+$r$  & $r$  & $r^2$& $e$   & $sr^2$& $s$  & $sr$\\
+$r^2$& $r^2$& $e$  & $r$   & $sr$ & $sr^2$& $s$\\
+$s$  & $s$  & $sr$ & $sr^2$& $e$  & $r$   & $r^2$\\
+$sr$ & $sr$ & $sr^2$& $s$  & $r^2$& $e$   & $r$\\
+$sr^2$& $sr^2$& $s$ & $sr$  & $r$  & $r^2$ & $e$
+\end{tabular}
+\end{center}
+
+**3. Orders.** $\operatorname{ord}(e)=1$; $\operatorname{ord}(r)=\operatorname{ord}(r^2)=3$; $\operatorname{ord}(s)=\operatorname{ord}(sr)=\operatorname{ord}(sr^2)=2$.
+
+**4.** Elements of order $2$: $s,sr,sr^2$. Elements of order $3$: $r,r^2$.
+
+**5.** $|D_3|=6=|S_3|$ and $D_3$ is non-abelian; since $S_3$ is the unique non-abelian group of order $6$ up to isomorphism, $D_3\cong S_3$.
+
+**6.** Explicit isomorphism: $r\mapsto(1\,2\,3)$, $s\mapsto(1\,2)$. Check: $(1\,2\,3)^3=e$, $(1\,2)^2=e$, $(1\,2)(1\,2\,3)(1\,2)=(1\,3\,2)=(1\,2\,3)^{-1}$.
+
+**7. Conjugacy classes.** $\{e\}$, $\{r,r^2\}$, $\{s,sr,sr^2\}$. Indeed $srs^{-1}=r^{-1}=r^2$; all reflections are conjugate ($r(sr^k)r^{-1}=sr^{k-2}$, which cycles through all three as $k$ varies).
+
+**8. Subgroups.** Order $1$: $\{e\}$. Order $2$: $\langle s\rangle,\langle sr\rangle,\langle sr^2\rangle$. Order $3$: $\langle r\rangle$. Order $6$: $D_3$. Total $6$ subgroups.
+
+**9. Normal subgroups.** $\{e\}$, $\langle r\rangle$ (index $2$), and $D_3$. The three order-$2$ subgroups are not normal (conjugating $s$ by $r$ gives $sr^2\notin\langle s\rangle$).
+
+**10.** $Z(D_3)=\{e\}$ (no reflection is central since $r(sr^k)r^{-1}=sr^{k-2}\neq sr^k$ for $n=3$; no nontrivial rotation is central since $srs^{-1}=r^2\neq r$).
+
+**Conclusion.** $D_3$ has $6$ elements with orders $1,2,2,2,3,3$; conjugacy classes $\{e\},\{r,r^2\},\{s,sr,sr^2\}$; $6$ subgroups of which $3$ are normal; trivial center; and $D_3\cong S_3$.
+
+---
+
+@@@ groups-dihedral-d4-full.md
+---
+title: The dihedral group $D_4$ in full detail
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 32
+tags: dihedral group, D4, subgroups, normal subgroups, quaternion group
+date: 2026-11-03
+---
+
+## Statement
+
+Let
+$$D_4=\langle r,s\mid r^4=s^2=e,\ srs=r^{-1}\rangle.$$
+
+1. List all elements of $D_4$.
+2. Determine the order of every element.
+3. Find all elements of order $2$.
+4. Determine all cyclic subgroups of $D_4$.
+5. Find all subgroups of $D_4$.
+6. Which subgroups are normal?
+7. Determine the conjugacy classes.
+8. Calculate the center $Z(D_4)$.
+9. Prove that $D_4$ is not isomorphic to $D_3\times C_2$.
+10. Determine whether $D_4$ is isomorphic to the quaternion group $Q_8$. Justify your answer.
+
+## Hint
+
+Use the normal form $r^k$ or $sr^k$ with $0\le k<4$. The order-$4$ subgroups are $\langle r\rangle$ and the two copies of $V_4$. For (10), compare the number of elements of order $2$.
+
+## Solution
+
+**1.** $D_4=\{e,r,r^2,r^3,s,sr,sr^2,sr^3\}$.
+
+**2. Orders.**
+$$\operatorname{ord}(e)=1,\quad \operatorname{ord}(r)=\operatorname{ord}(r^3)=4,\quad \operatorname{ord}(r^2)=2,\quad \operatorname{ord}(sr^k)=2.$$
+
+**3.** Elements of order $2$: $r^2$, $s$, $sr$, $sr^2$, $sr^3$ (five elements).
+
+**4. Cyclic subgroups.** $\{e\}$, $\langle r\rangle=\langle r^3\rangle\cong C_4$, $\langle r^2\rangle\cong C_2$, and $\langle sr^k\rangle=\{e,sr^k\}\cong C_2$ for each $k$.
+
+**5. All subgroups.**
+- Order $1$: $\{e\}$.
+- Order $2$: $\langle r^2\rangle,\langle s\rangle,\langle sr\rangle,\langle sr^2\rangle,\langle sr^3\rangle$.
+- Order $4$: $\langle r\rangle\cong C_4$, and $V_1=\langle r^2,s\rangle$, $V_2=\langle r^2,sr\rangle$ (both $\cong V_4$).
+- Order $8$: $D_4$.
+
+**6. Normal subgroups.** All subgroups of $\langle r\rangle$ are normal; $D_4$ and the index-$2$ subgroups $V_1,V_2$ are normal. The reflection subgroups $\langle sr^k\rangle$ are *not* normal. Normal subgroups: $\{e\},\langle r^2\rangle,\langle r\rangle,V_1,V_2,D_4$ (six total).
+
+**7. Conjugacy classes.**
+$$\{e\},\quad\{r^2\},\quad\{r,r^3\},\quad\{s,sr^2\},\quad\{sr,sr^3\}.$$
+
+**8.** $Z(D_4)=\{e,r^2\}$.
+
+**9.** $|D_3\times C_2|=12\neq8=|D_4|$, so they are not isomorphic.
+
+**10.** $D_4\not\cong Q_8$: $D_4$ has $5$ elements of order $2$, while $Q_8$ has exactly one ($-1$).
+
+**Conclusion.** $D_4$ has $8$ elements ($5$ of order $2$, $2$ of order $4$); $10$ subgroups, $6$ normal; center $\{e,r^2\}$; isomorphic to neither $D_3\times C_2$ nor $Q_8$.
+
+---
+
+@@@ groups-dihedral-element-orders.md
+---
+title: Orders of elements in $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 3
+order: 33
+tags: dihedral group, element orders, Euler totient
+date: 2026-11-03
+---
+
+## Statement
+
+Let $x\in D_n$.
+
+1. Prove that every nontrivial rotation $r^k$ has order
+$$\operatorname{ord}(r^k)=\frac{n}{\gcd(n,k)}.$$
+2. Prove that every reflection $sr^k$ has order $2$.
+3. Determine all elements of order $2$ in $D_n$.
+4. Determine the number of elements of order $2$ according to the parity of $n$.
+5. Determine the number of elements of order $d$, where $d\mid n$.
+6. Find the possible orders of elements in $D_n$.
+7. Determine the number of generators of $D_n$, if any, and explain why $D_n$ is not cyclic for $n\ge3$.
+
+## Hint
+
+Use $\langle r\rangle\cong C_n$ for (1). For (2) compute $(sr^k)^2$ using $sr^ks=r^{-k}$. For (5) count rotations of order $d$ via Euler's totient and add reflections when $d=2$.
+
+## Solution
+
+**1.** Since $\langle r\rangle\cong C_n$, the order of $r^k$ in $C_n$ is $n/\gcd(n,k)$.
+
+**2.** $(sr^k)^2=sr^ksr^k=sr^k s r^k=r^{-k}r^k=e$, and $sr^k\neq e$; hence $\operatorname{ord}(sr^k)=2$.
+
+**3.** Elements of order $2$: all $n$ reflections $sr^k$; plus the rotation $r^{n/2}$ when $n$ is even (since $\operatorname{ord}(r^{n/2})=n/\gcd(n,n/2)=2$).
+
+**4.** If $n$ odd: exactly $n$ elements of order $2$. If $n$ even: exactly $n+1$ (the $n$ reflections and $r^{n/2}$).
+
+**5.** For $d\mid n$, the number of elements of order $d$ is $\varphi(d)$ if $d>2$; if $d=2$, it is $\varphi(2)+[\text{$n$ even}]\cdot n$; more precisely:
+$$\#\{x:\operatorname{ord}(x)=d\}=
+\begin{cases}
+\varphi(d), & d>2,\ d\mid n,\\
+\varphi(2)=1, & d=2,\ n \text{ odd},\\
+\varphi(2)+1=2, & d=2,\ n\text{ even}.
+\end{cases}$$
+Wait: For $d=2$ and $n$ even, the rotations of order $2$ are just $r^{n/2}$ (one element), and there are $n$ reflections; total $n+1$. For $n$ odd, there are $n$ reflections and no rotation of order $2$; but $n$ may be $>1$, so $n$ elements of order $2$, not $\varphi(2)=1$. Correct formula: for $d=2$, number is $n$ if $n$ odd, $n+1$ if $n$ even. For odd $d>1$, number is $\varphi(d)$ (only rotations). For even $d>2$, number is $\varphi(d)$.
+
+**6.** Possible orders: divisors of $n$ (orders of rotations), and $2$ (reflections). If $n$ is even, $2$ is already a divisor of $n$. So the set of possible orders is $\{d: d\mid n\}\cup\{2\}$.
+
+**7.** $D_n$ is generated by $r$ and $s$ (or by any reflection together with the rotation $r$). $D_n$ is not cyclic for $n\ge3$ because it is non-abelian, whereas cyclic groups are abelian.
+
+**Conclusion.** Rotations have orders $n/\gcd(n,k)$; reflections always order $2$; the number of involutions is $n$ for odd $n$ and $n+1$ for even $n$; possible orders are the divisors of $n$ together with $2$; $D_n$ is not cyclic for $n\ge3$.
+
+---
+
+@@@ groups-dihedral-subgroups.md
+---
+title: Subgroups of $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 34
+tags: dihedral group, subgroups, cyclic subgroups, classification
+date: 2026-11-03
+---
+
+## Statement
+
+Let $H$ be a subgroup of $D_n$.
+
+1. Prove that if $H\subseteq\langle r\rangle$, then $H$ is cyclic.
+2. Prove that every subgroup of $\langle r\rangle$ has the form
+$$\langle r^d\rangle,\qquad d\mid n.$$
+3. Suppose that $H$ contains a reflection $sr^k$. Show that
+$$H\cap\langle r\rangle=\langle r^d\rangle$$
+for some divisor $d$ of $n$.
+4. Prove that
+$$H=\langle r^d,sr^k\rangle$$
+for some $d\mid n$ and some integer $k$.
+5. Show that every subgroup of $D_n$ is either cyclic or dihedral.
+6. Determine the order of $\langle r^d,sr^k\rangle$.
+7. Determine all subgroups of $D_6$.
+8. Give an example of two distinct subgroups of $D_8$ that are isomorphic but not equal.
+
+## Hint
+
+For (3), intersect $H$ with the cyclic rotation subgroup. For (4), any reflection in $H$ differs from $sr^k$ by a rotation lying in $H\cap\langle r\rangle$. For (7), use the divisor lattice of $6$.
+
+## Solution
+
+**1.** If $H\subseteq\langle r\rangle$, then $H$ is a subgroup of the cyclic group $\langle r\rangle$, hence cyclic.
+
+**2.** Subgroups of $\langle r\rangle\cong C_n$ correspond bijectively to divisors $d\mid n$: $H=\langle r^d\rangle$ of order $n/d$.
+
+**3.** If $sr^k\in H$, then $H\cap\langle r\rangle$ is a subgroup of $\langle r\rangle$, hence equals $\langle r^d\rangle$ for some $d\mid n$.
+
+**4.** Since $H$ contains $\langle r^d\rangle$ and the reflection $sr^k$, we have $H\supseteq\langle r^d,sr^k\rangle$. Conversely every element of $H$ is either a rotation (in $\langle r^d\rangle$) or a reflection $sr^j$; but $sr^j(sr^k)^{-1}=r^{k-j}\in H\cap\langle r\rangle=\langle r^d\rangle$, so $j\equiv k\pmod d$. Hence $H=\langle r^d,sr^k\rangle$.
+
+**5.** By (1) and (4), every subgroup is either cyclic (if it contains only rotations) or of the form $\langle r^d,sr^k\rangle$, which is dihedral of order $2n/d$ (isomorphic to $D_{n/d}$).
+
+**6.** $\operatorname{ord}(\langle r^d,sr^k\rangle)=2\cdot(n/d)$.
+
+**7.** $D_6$ (order $12$). Divisors of $6$: $1,2,3,6$.
+- Cyclic: $\{e\}$, $\langle r^3\rangle\cong C_2$, $\langle r^2\rangle\cong C_3$, $\langle r\rangle\cong C_6$.
+- Dihedral $D_k$ with $k\mid6$, $k<6$:
+  $D_1\cong C_2$: $6$ subgroups $\langle sr^j\rangle$.
+  $D_2\cong V_4$: $3$ subgroups $\langle r^3,sr^j\rangle$ ($j=0,1,2$).
+  $D_3$: $2$ subgroups $\langle r^2,s\rangle$, $\langle r^2,sr\rangle$.
+- $D_6$ itself.
+
+Total: $4+6+3+2+1=16$ subgroups.
+
+**8.** In $D_8$ (order $16$), the subgroups $\langle s\rangle=\{e,s\}$ and $\langle sr^2\rangle=\{e,sr^2\}$ are both cyclic of order $2$ (hence isomorphic to $C_2$), but they are distinct subgroups.
+
+**Conclusion.** Every subgroup of $D_n$ is cyclic $\langle r^d\rangle$ or dihedral $\langle r^d,sr^k\rangle$ of order $2n/d$; in particular every subgroup is isomorphic to $C_m$ or $D_m$ for some $m\mid n$.
+
+---
+
+@@@ groups-dihedral-conjugacy-classes.md
+---
+title: Conjugacy classes in $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 35
+tags: dihedral group, conjugacy classes, class equation
+date: 2026-11-03
+---
+
+## Statement
+
+1. Prove that
+$$sr^ks=r^{-k}.$$
+2. Show that the conjugacy class of $r^k$ is
+$$\{r^k,r^{-k}\},$$
+unless $r^k=r^{-k}$.
+3. Determine all conjugacy classes of $D_n$ when $n$ is odd.
+4. Determine all conjugacy classes of $D_n$ when $n$ is even.
+5. Determine the conjugacy classes of $D_5$ and $D_6$.
+6. Calculate the number of conjugacy classes of $D_n$.
+7. Verify the class equation of $D_n$.
+
+## Hint
+
+Conjugation by a rotation fixes every rotation; conjugation by a reflection sends $r^k$ to $r^{-k}$. For reflections, compute $r(sr^j)r^{-1}=sr^{j-2}$ and use parity of the exponent.
+
+## Solution
+
+**1.** From $srs=r^{-1}$, multiply left by $s$: $rs=sr^{-1}$. Then $sr^ks=r^{-k}$ by induction (each factor $srs$ contributes $r^{-1}$).
+
+**2.** Conjugating $r^k$ by a rotation gives $r^k$; conjugating by a reflection $sr^j$ gives $(sr^j)r^k(sr^j)^{-1}=sr^j r^k r^{-j}s=sr^ks=r^{-k}$. Hence the conjugacy class of $r^k$ is $\{r^k,r^{-k}\}$ (a singleton if $r^k=r^{-k}$, i.e., if $n\mid 2k$).
+
+**3. $n$ odd.** Classes: $\{e\}$; $\{r^k,r^{-k}\}$ for $k=1,\dots,(n-1)/2$ (each of size $2$); and the set of all $n$ reflections $\{sr^j:0\le j<n\}$ (one class of size $n$). Total: $1+\frac{n-1}{2}+1=\frac{n+3}{2}$ classes.
+
+**4. $n$ even.** Classes: $\{e\}$; $\{r^{n/2}\}$; $\{r^k,r^{-k}\}$ for $k=1,\dots,n/2-1$; $\{sr^{2j}\}$ (even reflections, size $n/2$); $\{sr^{2j+1}\}$ (odd reflections, size $n/2$). Total: $2+\frac{n}{2}-1+2=\frac{n}{2}+3$ classes.
+
+**5.** $D_5$ ($n=5$ odd): $\{e\},\{r,r^4\},\{r^2,r^3\},\{\text{all }5\text{ reflections}\}$ (4 classes).
+
+$D_6$ ($n=6$ even): $\{e\},\{r^3\},\{r,r^5\},\{r^2,r^4\},\{s,r^2s,r^4s\},\{rs,r^3s,r^5s\}$ (6 classes).
+
+**6.** Number of conjugacy classes: $\frac{n+3}{2}$ for $n$ odd; $\frac{n}{2}+3$ for $n$ even.
+
+**7. Class equation.** For $n$ odd: $2n=1+\frac{n-1}{2}\cdot2+n$. For $n$ even: $2n=1+1+(\frac{n}{2}-1)\cdot2+\frac{n}{2}+\frac{n}{2}$.
+
+**Conclusion.** Rotations $r^k$ are conjugate to $r^{-k}$; reflections form one class when $n$ is odd and two classes (even and odd exponents) when $n$ is even; class counts are $\frac{n+3}{2}$ and $\frac{n}{2}+3$.
+
+---
+
+@@@ groups-dihedral-center.md
+---
+title: The center of $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 3
+order: 36
+tags: dihedral group, center, quotient
+date: 2026-11-03
+---
+
+## Statement
+
+Recall that
+$$Z(D_n)=\{x\in D_n:xy=yx,\ \forall y\in D_n\}.$$
+
+1. Prove that no reflection belongs to $Z(D_n)$ for $n\ge3$.
+2. Show that a rotation $r^k$ belongs to $Z(D_n)$ if and only if
+$$r^k=r^{-k}.$$
+3. Deduce that
+$$Z(D_n)=
+\begin{cases}
+\{e\},& n\text{ odd},\\
+\{e,r^{n/2}\},& n\text{ even}.
+\end{cases}$$
+4. Compute the centers of $D_3,D_4,D_5,D_6$.
+5. Determine the quotient group $D_n/Z(D_n)$.
+
+## Hint
+
+An element is central iff it commutes with both generators $r$ and $s$. A rotation commutes with $r$ automatically, so test commutation with $s$ using $sr^ks=r^{-k}$.
+
+## Solution
+
+**1.** Let $x=sr^k$ be a reflection. Then $xrx^{-1}=(sr^k)r(sr^k)^{-1}=sr^kr r^{-k}s=srs=r^{-1}\neq r$ for $n\ge3$. Hence $x\notin Z(D_n)$.
+
+**2.** A rotation $r^k$ is central iff it commutes with $s$:
+$$r^ks=sr^k\iff r^k=sr^ks=r^{-k}\iff r^{2k}=e\iff n\mid 2k.$$
+
+**3.** If $n$ is odd: $n\mid2k\Rightarrow n\mid k\Rightarrow r^k=e$. If $n$ is even: $n\mid2k\iff k\equiv0\text{ or }n/2\pmod n$. Hence
+$$Z(D_n)=
+\begin{cases}
+\{e\}, & n\text{ odd},\\
+\{e,r^{n/2}\}, & n\text{ even}.
+\end{cases}$$
+
+**4.** $Z(D_3)=\{e\}$, $Z(D_4)=\{e,r^2\}$, $Z(D_5)=\{e\}$, $Z(D_6)=\{e,r^3\}$.
+
+**5.** For $n$ odd, $D_n/Z(D_n)=D_n$. For $n$ even, $D_n/\{e,r^{n/2}\}\cong D_{n/2}$ (the quotient has generators $\bar r,\bar s$ with $\bar r^{n/2}=e$, $\bar s^2=e$, $\bar s\bar r\bar s=\bar r^{-1}$).
+
+**Conclusion.** $D_n$ has nontrivial center exactly when $n$ is even, in which case the center is $\{e,r^{n/2}\}$ and the quotient is $D_{n/2}$.
+
+---
+
+@@@ groups-dihedral-normal-subgroups.md
+---
+title: Normal subgroups of $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 37
+tags: dihedral group, normal subgroups, classification
+date: 2026-11-03
+---
+
+## Statement
+
+1. Prove that every subgroup of $\langle r\rangle$ is normal in $D_n$.
+2. Determine which subgroups containing reflections are normal.
+3. Prove that if $H\triangleleft D_n$ contains a reflection, then either $H=D_n$ or $n$ is even and $H$ contains the central half-turn.
+4. Give a complete classification of the normal subgroups of $D_n$.
+5. Determine all normal subgroups of $D_3,D_4,D_5,D_6$.
+6. Give an example of a subgroup of $D_6$ which is not normal.
+
+## Hint
+
+A subgroup $\langle r^d,sr^k\rangle$ is normal iff conjugation by $r$ preserves it; compute $r(sr^k)r^{-1}=sr^{k-2}$ and see when this lies in the subgroup. Use the divisor condition $d\mid 2$.
+
+## Solution
+
+**1.** Every subgroup of $\langle r\rangle$ is of the form $\langle r^d\rangle$ and is normal: conjugation by $r$ preserves $\langle r\rangle$ (abelian), and conjugation by $s$ sends $r^k$ to $r^{-k}\in\langle r\rangle$.
+
+**2.** Let $H=\langle r^d,sr^k\rangle$ contain a reflection. $H$ is normal iff conjugating $sr^k$ by $r$ stays in $H$: $r(sr^k)r^{-1}=sr^{k-2}$. This is in $H$ iff $sr^{k-2}=sr^{k+md}$ for some $m$, i.e., $md\equiv-2\pmod n$. Since $d\mid n$, this requires $d\mid2$. So $d\in\{1,2\}$.
+
+**3.** If $d=1$, $H=D_n$. If $d=2$ (which requires $n$ even), $H=\langle r^2,sr^k\rangle$ has order $n$ and is normal. Note: when $4\mid n$, $r^{n/2}=(r^2)^{n/4}\in\langle r^2\rangle\subseteq H$; when $n\equiv2\pmod4$, the half-turn $r^{n/2}$ is *not* in $H$ (e.g., $\langle r^2,s\rangle\cong D_3$ in $D_6$ does not contain $r^3$). Thus the precise statement is: if $H\triangleleft D_n$ contains a reflection, then $H=D_n$ or ($n$ even and $H=\langle r^2,sr^k\rangle$).
+
+**4. Classification.** The normal subgroups of $D_n$ are:
+$$\{\langle r^d\rangle: d\mid n\}\cup\{D_n\}\cup
+\begin{cases}
+\{\langle r^2,s\rangle,\langle r^2,sr\rangle\}, & n\text{ even},\\
+\varnothing, & n\text{ odd}.
+\end{cases}$$
+
+**5.** $D_3$: $\{e\},\langle r\rangle,D_3$.\\
+$D_4$: $\{e\},\langle r^2\rangle,\langle r\rangle,\langle r^2,s\rangle,\langle r^2,sr\rangle,D_4$.\\
+$D_5$: $\{e\},\langle r\rangle,D_5$.\\
+$D_6$: $\{e\},\langle r^3\rangle,\langle r^2\rangle,\langle r\rangle,\langle r^2,s\rangle,\langle r^2,sr\rangle,D_6$ (seven total).
+
+**6.** In $D_6$, the subgroup $\langle s\rangle=\{e,s\}$ is not normal (e.g., $rsr^{-1}=sr^4\notin\langle s\rangle$).
+
+**Conclusion.** Normal subgroups of $D_n$ are exactly the subgroups of $\langle r\rangle$, the whole group, and (for even $n$) the two index-$2$ subgroups $\langle r^2,s\rangle$, $\langle r^2,sr\rangle$.
+
+---
+
+@@@ groups-dihedral-homomorphisms.md
+---
+title: Homomorphisms between dihedral groups
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 38
+tags: dihedral group, homomorphisms, quotients
+date: 2026-11-03
+---
+
+## Statement
+
+Let $m,n\ge3$, and let
+$$\varphi:D_n\longrightarrow D_m$$
+be a group homomorphism.
+
+1. Show that $\varphi$ is completely determined by $\varphi(r)$ and $\varphi(s)$.
+2. Prove that these images must satisfy
+$$\varphi(r)^n=e,\qquad \varphi(s)^2=e,\qquad \varphi(s)\varphi(r)\varphi(s)=\varphi(r)^{-1}.$$
+3. Show that every pair of elements satisfying these relations defines a homomorphism.
+4. Determine all homomorphisms from $D_3$ to $D_4$.
+5. Determine all homomorphisms from $D_4$ to $D_3$.
+6. Determine the kernel of the natural homomorphism
+$$D_n\longrightarrow D_n/\langle r^d\rangle.$$
+7. Find necessary and sufficient conditions for $D_n$ to be a quotient of $D_m$.
+
+## Hint
+
+Use the universal property of the presentation. For (4)–(5), use that the order of $\varphi(r)$ divides both $n$ and the exponent constraints of the target; count the possible involutions $\varphi(s)$.
+
+## Solution
+
+**1.** Since $D_n$ is generated by $r$ and $s$, any homomorphism is determined by the images of $r$ and $s$.
+
+**2.** The relations must be preserved:
+$$\varphi(r)^n=e,\qquad \varphi(s)^2=e,\qquad
+\varphi(s)\varphi(r)\varphi(s)=\varphi(r)^{-1}.$$
+
+**3.** This is the universal property of the presentation $\langle r,s\mid r^n,s^2,srsr\rangle$: any assignment satisfying the defining relations extends uniquely to a homomorphism.
+
+**4. $D_3\to D_4$.** $\varphi(r)$ has order dividing $3$. Since $D_4$ has no element of order $3$, $\varphi(r)=e$. Then $\varphi(s)$ can be any element satisfying $\varphi(s)^2=e$ (the relation $\varphi(s)\varphi(r)\varphi(s)=\varphi(r)^{-1}$ becomes $\varphi(s)^2=e$). The elements of order $\le2$ in $D_4$ are $e,r^2,s,sr,sr^2,sr^3$ ($6$ choices). Thus there are $6$ homomorphisms.
+
+**5. $D_4\to D_3$.** $\varphi(r)$ has order dividing $4$; $D_3$ has elements of orders $1,2,3$, so $\varphi(r)$ has order dividing $\gcd(4,3)=1$; hence $\varphi(r)=e$. Then $\varphi(s)$ can be any of the $4$ elements of order $\le2$ in $D_3$: $e,s,sr,sr^2$. Thus $4$ homomorphisms.
+
+**6.** $\ker(D_n\to D_n/\langle r^d\rangle)=\langle r^d\rangle$.
+
+**7.** $D_n$ is a quotient of $D_m$ iff there is a surjective homomorphism $D_m\to D_n$. Necessity: $2n\mid2m$, so $n\mid m$. Sufficiency: if $n\mid m$, define $D_m\to D_n$ by $r\mapsto r'$, $s\mapsto s'$; then $(r')^m=(r'^n)^{m/n}=e$, so the map is well defined; it is clearly surjective. Hence $D_n$ is a quotient of $D_m$ iff $n\mid m$.
+
+**Conclusion.** Homomorphisms $D_n\to D_m$ are determined by a pair $(\varphi(r),\varphi(s))$ satisfying the three relations; $D_3\to D_4$ has $6$ homomorphisms and $D_4\to D_3$ has $4$; and $D_n$ is a quotient of $D_m$ exactly when $n\mid m$.
+
+---
+
+@@@ groups-dihedral-automorphisms.md
+---
+title: Automorphisms of $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 5
+order: 39
+tags: dihedral group, automorphisms, inner automorphisms
+date: 2026-11-03
+---
+
+## Statement
+
+1. Let $\varphi\in\operatorname{Aut}(D_n)$. Prove that $\varphi(r)$ must have order $n$.
+2. Show that
+$$\varphi(r)=r^a,\qquad \gcd(a,n)=1.$$
+3. Prove that
+$$\varphi(s)=sr^b$$
+for some $b\in\mathbb Z/n\mathbb Z$.
+4. Conversely, show that for every $a,b\in\mathbb Z/n\mathbb Z$ with $\gcd(a,n)=1$, the assignments
+$$r\longmapsto r^a,\qquad s\longmapsto sr^b$$
+define an automorphism.
+5. Deduce that
+$$|\operatorname{Aut}(D_n)|=n\varphi(n),$$
+where $\varphi$ is Euler's totient function.
+6. Calculate $\operatorname{Aut}(D_3)$ and $\operatorname{Aut}(D_4)$.
+7. Determine whether every automorphism of $D_n$ is inner.
+
+## Hint
+
+Automorphisms preserve element orders. The elements of order $n$ are exactly the rotations $r^a$ with $\gcd(a,n)=1$. For (4), verify the three defining relations; injectivity follows because the kernel is trivial.
+
+## Solution
+
+**1.** $\varphi$ is injective, so $\operatorname{ord}(\varphi(r))=\operatorname{ord}(r)=n$.
+
+**2.** Elements of order $n$ in $D_n$: the rotations $r^a$ with $\gcd(a,n)=1$ (reflections have order $2\neq n$ for $n\ge3$). So $\varphi(r)=r^a$ with $\gcd(a,n)=1$.
+
+**3.** $\varphi(s)$ is an involution (since $\varphi$ injective) and is not a rotation (otherwise $\varphi(s)\in\langle r\rangle$; but $s\notin\langle r\rangle$ and injectivity would force $\varphi(s)\in\langle r\rangle$, impossible since rotations of order $2$ are central while $s$ is not). Hence $\varphi(s)=sr^b$ for some $b$.
+
+**4.** Define $\varphi(r)=r^a$, $\varphi(s)=sr^b$ with $\gcd(a,n)=1$. Check relations: $(r^a)^n=e$; $(sr^b)^2=e$; and
+$$(sr^b)(r^a)(sr^b)=sr^{b+a}sr^b=r^{-(b+a)}r^b=r^{-a}=(r^a)^{-1}.$$
+So $\varphi$ extends to a homomorphism. It is injective (kernel trivial: $\varphi(r^k s^\varepsilon)=e\Rightarrow \varepsilon=0$ and $n\mid ak\Rightarrow n\mid k$). Hence bijective.
+
+**5.** Choices: $a\in(\mathbb Z/n\mathbb Z)^\times$ ($\varphi(n)$ choices), $b\in\mathbb Z/n\mathbb Z$ ($n$ choices). Thus $|\operatorname{Aut}(D_n)|=n\varphi(n)$.
+
+**6.** $\operatorname{Aut}(D_3)$: $n=3$, $\varphi(3)=2$, so $|\operatorname{Aut}(D_3)|=6$. In fact $\operatorname{Aut}(D_3)\cong D_3\cong S_3$ (all automorphisms are inner since $Z(D_3)=\{e\}$ and $|\operatorname{Inn}(D_3)|=6$).\\
+$\operatorname{Aut}(D_4)$: $n=4$, $\varphi(4)=2$, so $|\operatorname{Aut}(D_4)|=8$.
+
+**7.** $\operatorname{Inn}(D_n)\cong D_n/Z(D_n)$. If $n$ odd, $|\operatorname{Inn}(D_n)|=2n=|\operatorname{Aut}(D_n)|$ iff $\varphi(n)=2$ iff $n=3,4,6$. For odd $n$, only $n=3$ gives equality, so $\operatorname{Aut}(D_3)=\operatorname{Inn}(D_3)$. For $n=4$: $|\operatorname{Inn}(D_4)|=4<8$, so not all automorphisms are inner. For $n=6$: $|\operatorname{Inn}(D_6)|=6<12$, so not all automorphisms are inner.
+
+**Conclusion.** Every automorphism has the form $r\mapsto r^a$, $s\mapsto sr^b$ with $\gcd(a,n)=1$; hence $|\operatorname{Aut}(D_n)|=n\varphi(n)$; all automorphisms are inner for $n=3$, but not for $n=4,6$ (and in general only for $n=3$ among $n\ge3$).
+
+---
+
+@@@ groups-dihedral-quotients.md
+---
+title: Quotient groups of $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 40
+tags: dihedral group, quotient groups, isomorphism theorems
+date: 2026-11-03
+---
+
+## Statement
+
+1. Let $d\mid n$. Show that
+$$D_n/\langle r^d\rangle\simeq D_d.$$
+2. Determine $D_n/\langle r\rangle$.
+3. Determine $D_n/Z(D_n)$ for odd and even $n$.
+4. Find all quotient groups of $D_4$, up to isomorphism.
+5. Find all quotient groups of $D_6$, up to isomorphism.
+6. Determine when $D_n$ has a quotient isomorphic to $C_2\times C_2$.
+7. Determine when $D_n$ has a quotient isomorphic to $S_3$.
+
+## Hint
+
+For (1), map $D_n\to D_d$ by $r\mapsto r'$, $s\mapsto s'$ and compute the kernel. For (4)–(5), use the normal subgroup classification and the first isomorphism theorem.
+
+## Solution
+
+**1.** Define $\varphi:D_n\to D_d$ by $r\mapsto r'$, $s\mapsto s'$ (generators of $D_d$). Well defined since $(r')^n=(r'^d)^{n/d}=e$. Kernel: $r^ks^\varepsilon\mapsto (r')^k(s')^\varepsilon=e$ iff $\varepsilon=0$ and $d\mid k$. So $\ker\varphi=\langle r^d\rangle$; surjective; by the first isomorphism theorem, $D_n/\langle r^d\rangle\cong D_d$.
+
+**2.** $D_n/\langle r\rangle\cong C_2$ (generated by the image of $s$).
+
+**3.** $n$ odd: $D_n/Z(D_n)=D_n$. $n$ even: $D_n/Z(D_n)\cong D_{n/2}$.
+
+**4.** Quotients of $D_4$ (order $8$): $D_4$; $D_4/\langle r^2\rangle\cong V_4$ (order $4$); $D_4/\langle r\rangle\cong C_2$; $D_4/\langle r^2,s\rangle\cong C_2$; $D_4/\langle r^2,sr\rangle\cong C_2$; trivial. So up to isomorphism: $D_4$, $V_4$, $C_2$, $\{e\}$.
+
+**5.** Quotients of $D_6$ (order $12$): $D_6$; $D_6/\langle r^3\rangle\cong D_3$; $D_6/\langle r^2\rangle\cong V_4$; $D_6/\langle r\rangle\cong C_2$; $D_6/\langle r^2,s\rangle\cong C_2$; $D_6/\langle r^2,sr\rangle\cong C_2$; trivial. So: $D_6$, $D_3$, $V_4$, $C_2$, $\{e\}$.
+
+**6.** $D_n$ has a quotient $\cong V_4$ iff $n$ is even (and $n\ge4$): $D_n/\langle r^2\rangle\cong V_4$.
+
+**7.** $D_n$ has a quotient $\cong S_3\cong D_3$ iff $3\mid n$: $D_n/\langle r^{n/3}\rangle\cong D_3$ (more precisely, $D_n/\langle r^3\rangle\cong D_3$ when $3\mid n$; also if $n=6$, $D_6/\langle r^3\rangle\cong D_3$).
+
+**Conclusion.** Quotients of $D_n$ by rotation subgroups are the smaller dihedral groups $D_d$ with $d\mid n$; the abelianization is $C_2$ for odd $n$ and $C_2\times C_2$ for even $n$; $S_3$ occurs as a quotient exactly when $3\mid n$.
+
+---
+
+@@@ groups-dihedral-commutator.md
+---
+title: The commutator subgroup of $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 41
+tags: dihedral group, commutator subgroup, abelianization
+date: 2026-11-03
+---
+
+## Statement
+
+Recall that the commutator of $x,y\in D_n$ is
+$$[x,y]=xyx^{-1}y^{-1}.$$
+
+1. Calculate the commutator $[s,r]$.
+2. Show that
+$$[s,r]=r^{-2}.$$
+3. Prove that
+$$[D_n,D_n]=\langle r^2\rangle.$$
+4. Determine the abelianization
+$$D_n^{\mathrm{ab}}=D_n/[D_n,D_n].$$
+5. Show that
+$$D_n^{\mathrm{ab}}\simeq
+\begin{cases}
+C_2,&n\text{ odd},\\
+C_2\times C_2,&n\text{ even}.
+\end{cases}$$
+6. Deduce that every abelian quotient of $D_n$ is a quotient of its abelianization.
+
+## Hint
+
+For (3), use the multiplication formula to compute a general commutator and check that the exponent of $r$ is always even. For (5), distinguish odd and even $n$ via the order of $\langle r^2\rangle$.
+
+## Solution
+
+**1.** $[s,r]=srs^{-1}r^{-1}=srsr^{-1}=(srs)r^{-1}=r^{-1}r^{-1}=r^{-2}$.
+
+**2.** Immediate from (1).
+
+**3.** Since $r^{-2}\in[D_n,D_n]$, we have $\langle r^2\rangle\subseteq[D_n,D_n]$. Conversely, for $x=r^is^\varepsilon$, $y=r^js^\delta$, a direct computation using the multiplication formula gives
+$$[x,y]=r^{i+(-1)^\varepsilon j+(-1)^\delta i-j}.$$
+The exponent is always even (check the four parity cases for $\varepsilon,\delta$), so $[x,y]\in\langle r^2\rangle$. Hence $[D_n,D_n]=\langle r^2\rangle$.
+
+**4.** $D_n^{\mathrm{ab}}=D_n/\langle r^2\rangle$.
+
+**5.** If $n$ odd, $\langle r^2\rangle=\langle r\rangle$, so $D_n^{\mathrm{ab}}\cong D_n/\langle r\rangle\cong C_2$. If $n$ even, $\langle r^2\rangle$ has order $n/2$ and index $4$; the quotient is generated by $\bar r,\bar s$, both of order $2$, and they commute, so $D_n^{\mathrm{ab}}\cong C_2\times C_2$.
+
+**6.** If $D_n/N$ is abelian, then $[D_n,D_n]\subseteq N$, so $D_n/N$ is a quotient of $D_n/[D_n,D_n]=D_n^{\mathrm{ab}}$.
+
+**Conclusion.** The commutator subgroup of $D_n$ is $\langle r^2\rangle$; the abelianization is $C_2$ for odd $n$ and $C_2\times C_2$ for even $n$; every abelian quotient factors through this abelianization.
+
+---
+
+@@@ groups-dihedral-direct-products.md
+---
+title: Direct products and group structure of $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 42
+tags: dihedral group, direct products, indecomposable groups
+date: 2026-11-03
+---
+
+## Statement
+
+1. Prove that $D_n$ is not isomorphic to $C_{2n}$ for $n\ge3$.
+2. Determine whether
+$$D_4\simeq D_2\times C_2,$$
+where $D_2$ denotes the symmetry group of a rectangle with four elements.
+3. Determine whether $D_6$ is isomorphic to $S_3\times C_2$.
+4. Find necessary conditions for $D_n$ to be isomorphic to a direct product of two nontrivial groups.
+5. Determine the possible direct product decompositions of $D_4$ and $D_6$.
+
+## Hint
+
+Compare the number of involutions in (1). Recall $D_2\cong V_4$. For (3), exhibit a decomposition using $r^2$ (order $3$) and $r^3$ (central of order $2$). For (4), analyze where the element of order $n$ can lie.
+
+## Solution
+
+**1.** $D_n$ has $n\ge3$ elements of order $2$ (the reflections), while $C_{2n}$ has exactly one element of order $2$. Hence $D_n\not\cong C_{2n}$.
+
+**2.** $|D_2\times C_2|=4\cdot2=8=|D_4|$. But $D_2\cong V_4\cong C_2\times C_2$, so $D_2\times C_2\cong C_2^3$ is abelian, while $D_4$ is non-abelian. Hence $D_4\not\cong D_2\times C_2$.
+
+**3.** Yes: $D_6\cong S_3\times C_2\cong D_3\times C_2$. Explicitly, let $r_3=r^2$ (order $3$), $h=r^3$ (order $2$, central). Then $\langle r\rangle=\langle r_3\rangle\times\langle h\rangle\cong C_3\times C_2$, and $s$ acts by inversion on $\langle r_3\rangle$ and fixes $h$. Hence $D_6\cong(\langle r_3\rangle\rtimes\langle s\rangle)\times\langle h\rangle\cong D_3\times C_2$.
+
+**4.** If $D_n\cong A\times B$ with $A,B$ nontrivial, then $n=2m$ with $m$ odd and $D_n\cong D_m\times C_2$. If $n$ is odd or $n=2^k$ ($k\ge2$), $D_n$ is indecomposable. (Reason: the element of order $n$ must lie in one factor; analyzing the possibilities forces the other factor to be $C_2$ and $n=2m$ with $m$ odd.)
+
+**5.** $D_4$: indecomposable. $D_6\cong D_3\times C_2\cong S_3\times C_2$.
+
+**Conclusion.** $D_n$ is never cyclic for $n\ge3$ and is never $D_2\times C_2$ for $n=4$; $D_6$ splits as $D_3\times C_2$; the only possible nontrivial direct decomposition of $D_n$ is $D_n\cong D_m\times C_2$ with $n=2m$ and $m$ odd.
+
+---
+
+@@@ groups-dihedral-actions.md
+---
+title: Group actions and geometric interpretation of $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 3
+order: 43
+tags: dihedral group, group actions, orbit-stabilizer
+date: 2026-11-03
+---
+
+## Statement
+
+Consider a regular $n$-gon with vertices labelled $0,1,\ldots,n-1$.
+
+1. Express the rotation $r$ as a permutation of the vertices.
+2. Express a reflection $s$ as a permutation of the vertices.
+3. Show that these permutations satisfy the defining relations of $D_n$.
+4. Prove that the resulting action of $D_n$ on the vertices is faithful.
+5. Determine the stabilizer of a vertex.
+6. Use the orbit-stabilizer theorem to recover $|D_n|=2n$.
+7. Determine the orbits of the action of $D_n$ on ordered pairs of vertices.
+8. Explain the relationship between the dihedral group and the symmetries of a regular polygon.
+
+## Hint
+
+Write $r:i\mapsto i+1$ and $s:i\mapsto -i$ mod $n$. For faithfulness, check that a symmetry fixing $0$ and $1$ is the identity. For (7), classify ordered pairs by their cyclic distance.
+
+## Solution
+
+**1.** $r$ acts on vertices $\{0,1,\dots,n-1\}$ by $i\mapsto i+1\pmod n$, i.e., the cycle $(0\,1\,2\cdots n-1)$.
+
+**2.** $s$ acts by $i\mapsto -i\pmod n$. As a permutation:
+$$s=(1\ n-1)(2\ n-2)\cdots$$
+(with $0$ fixed, and possibly $n/2$ fixed if $n$ even).
+
+**3.** $r^n=\mathrm{id}$; $s^2=\mathrm{id}$; $srs$: $i\mapsto s -i\mapsto r -i+1\mapsto s i-1=r^{-1}(i)$. So $srs=r^{-1}$.
+
+**4.** If $g\in D_n$ acts trivially on all vertices, then in particular $g$ fixes $0$. If $g=r^k$, then $r^k$ fixes $0$ iff $k=0$. If $g=sr^k$, then $sr^k$ fixes $0$ iff $r^k(0)=0$ iff $k=0$; then $g=s$, which does not fix $1$ (for $n\ge3$). So the kernel is trivial: the action is faithful.
+
+**5.** Stabilizer of vertex $0$: $\{e,s\}$ (order $2$).
+
+**6.** The action is transitive (orbit size $n$), so $|D_n|=|\text{orbit}|\cdot|\text{stabilizer}|=n\cdot2=2n$.
+
+**7.** Orbits on ordered pairs $(i,j)$ with $i\neq j$ correspond to the cyclic distance $d=\min(j-i,i-j)\in\{1,2,\dots,\lfloor n/2\rfloor\}$. Each distance gives one orbit. Pairs $(i,i)$ form one orbit.
+
+**8.** $D_n$ is precisely the group of symmetries (rotations and reflections) of a regular $n$-gon.
+
+**Conclusion.** The action of $D_n$ on the vertices is transitive and faithful with point stabilizer of order $2$; orbit-stabilizer gives $|D_n|=2n$; and $D_n$ is exactly the symmetry group of the regular $n$-gon.
+
+---
+
+@@@ groups-dihedral-sylow.md
+---
+title: Sylow theory and dihedral groups
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 4
+order: 44
+tags: dihedral group, Sylow theorems
+date: 2026-11-03
+---
+
+## Statement
+
+Let $p$ be a prime dividing $2n$.
+
+1. Determine the Sylow $p$-subgroups of $D_n$ when $p$ is odd.
+2. Determine the number of Sylow $p$-subgroups when $p\mid n$.
+3. Determine the Sylow $2$-subgroups when $n$ is odd.
+4. Determine the Sylow $2$-subgroups when $n$ is even.
+5. Apply Sylow's theorems to $D_6$ and $D_{10}$.
+6. Determine for which values of $n$ the group $D_n$ has a unique Sylow $2$-subgroup.
+
+## Hint
+
+Odd Sylow subgroups lie inside the normal cyclic subgroup $\langle r\rangle$. For the Sylow $2$-subgroup when $n$ is even, write $n=2^a m$ with $m$ odd; the Sylow $2$-subgroups have order $2^{a+1}$ and are conjugates of $\langle r^m,s\rangle$.
+
+## Solution
+
+**1.** For odd $p\mid n$, let $p^a\|n$. The Sylow $p$-subgroup of $D_n$ is the unique subgroup of $\langle r\rangle$ of order $p^a$, namely $\langle r^{n/p^a}\rangle$.
+
+**2.** The Sylow $p$-subgroup is unique (it is contained in the normal cyclic subgroup $\langle r\rangle$), so $n_p=1$.
+
+**3.** $n$ odd: $|D_n|=2n$ with $n$ odd, so Sylow $2$-subgroups have order $2$. They are the subgroups $\langle sr^k\rangle$ ($n$ of them). Thus $n_2=n$.
+
+**4.** $n$ even: write $n=2^a m$ with $m$ odd. Sylow $2$-subgroups have order $2^{a+1}$. They are the conjugates of $\langle r^m,s\rangle$ (dihedral of order $2^{a+1}$). The number is $m$ (the odd part of $n$).
+
+**5.** $D_6$ ($|D_6|=12=2^2\cdot3$): Sylow $2$-subgroups have order $4$; there are $m=3$ of them. Sylow $3$-subgroup: order $3$, unique ($\langle r^2\rangle$).\\
+$D_{10}$ ($|D_{10}|=20=2^2\cdot5$): Sylow $2$-subgroups: $5$ of order $4$. Sylow $5$-subgroup: unique of order $5$.
+
+**6.** Unique Sylow $2$-subgroup iff $n=2^a$ is a power of $2$ (including $n$ odd with $n=1$, excluded; for $n$ odd $\ge3$, $n_2=n\ge3$).
+
+**Conclusion.** Odd Sylow subgroups are unique and cyclic inside $\langle r\rangle$; Sylow $2$-subgroups are the $n$ reflection subgroups when $n$ is odd, and there are $m$ of them of order $2^{a+1}$ when $n=2^a m$ with $m$ odd; the Sylow $2$-subgroup is unique exactly when $n$ is a power of $2$.
+
+---
+
+@@@ groups-dihedral-advanced.md
+---
+title: Advanced structure theory of $D_n$
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 5
+order: 45
+tags: dihedral group, solvable groups, nilpotent groups, supersolvable
+date: 2026-11-03
+---
+
+## Statement
+
+1. Prove that $D_n$ is solvable for every $n\ge3$.
+2. Determine the derived length of $D_n$.
+3. Determine for which $n$ the group $D_n$ is nilpotent.
+4. Prove that $D_n$ has a nontrivial center if and only if $n$ is even.
+5. Determine for which $n$ the group $D_n$ is supersolvable.
+6. Prove that every finite subgroup of the orthogonal group $O(2)$ is either cyclic or dihedral.
+7. Show that every subgroup of $D_n$ is isomorphic to $C_d$ or $D_d$ for some divisor $d$ of $n$.
+8. Determine the number of subgroups of $D_n$ of each possible order.
+
+## Hint
+
+Use the derived series $D_n\supseteq\langle r^2\rangle\supseteq\{e\}$ from the commutator computation. For nilpotency, use that a nilpotent group has a unique Sylow subgroup for each prime, and compare with the Sylow counts. For (6), intersect with the rotation subgroup $SO(2)$.
+
+## Solution
+
+**1.** $\langle r\rangle$ is normal and cyclic (abelian); $D_n/\langle r\rangle\cong C_2$ is abelian. Hence $D_n$ is solvable (derived series: $D_n\supseteq\langle r^2\rangle\supseteq\{e\}$, since $[D_n,D_n]=\langle r^2\rangle$ and $\langle r^2\rangle$ is abelian).
+
+**2.** Derived length: for $n\ge3$, $D_n'=\langle r^2\rangle\neq\{e\}$ and $D_n''=\{e\}$, so the derived length is exactly $2$.
+
+**3.** $D_n$ is nilpotent iff $n=2^a$ (a power of $2$), in which case $D_n$ is a $2$-group. If $n$ has an odd prime factor, the Sylow $2$-subgroup is not normal (there are $m>1$ of them), so $D_n$ is not nilpotent.
+
+**4.** $Z(D_n)\neq\{e\}$ iff $n$ is even (from the center computation).
+
+**5.** Every dihedral group is supersolvable: it has the cyclic normal series $\{e\}\triangleleft\langle r\rangle\triangleleft D_n$, and each quotient is cyclic. (A group with a cyclic normal subgroup of prime index is supersolvable.)
+
+**6.** Let $G\le O(2)$ be finite. The rotation subgroup $G\cap SO(2)$ is cyclic (finite subgroup of the circle group). If $G\subseteq SO(2)$, $G$ is cyclic. Otherwise $G$ contains a reflection, and $G$ is generated by the cyclic rotation subgroup and one reflection, giving a dihedral group.
+
+**7.** Every subgroup of $D_n$ is of the form $\langle r^d\rangle\cong C_{n/d}$ or $\langle r^d,sr^k\rangle\cong D_{n/d}$ (from the subgroup classification).
+
+**8.** Number of subgroups of order $2k$ ($k\mid n$, $k<n$): $\frac{n}{k}+[2k\mid n]$ (the $n/k$ dihedral-type subgroups plus the cyclic subgroup if $2k\mid n$). Subgroups of odd order $m\mid n$: exactly $1$. Plus the trivial subgroup and $D_n$.
+
+**Conclusion.** Every $D_n$ is solvable of derived length $2$ and supersolvable; it is nilpotent exactly when $n$ is a power of $2$; its center is nontrivial exactly when $n$ is even; every subgroup is cyclic or dihedral; finite subgroups of $O(2)$ are precisely the cyclic and dihedral groups.
+
+---
+
+@@@ groups-dihedral-challenge.md
+---
+title: Challenge problems on $D_n$: generation, representations, characters
+category: algebra/groups/concrete-groups
+level: l1
+difficulty: 5
+order: 46
+tags: dihedral group, generation, representation theory, character table
+date: 2026-11-03
+---
+
+## Statement
+
+1. Let $H$ be a subgroup of $D_n$ of index $2$. Classify all possibilities for $H$.
+2. Prove that $D_n$ is generated by two reflections.
+3. Show that the product of two reflections is a rotation.
+4. Determine all pairs of reflections generating $D_n$.
+5. Prove that $D_n$ has a faithful irreducible two-dimensional representation over $\mathbb R$.
+6. Determine all one-dimensional complex representations of $D_n$.
+7. Construct the character table of $D_3$.
+8. Construct the character table of $D_4$.
+9. Determine the number of irreducible complex representations of $D_n$.
+10. Prove that the number of irreducible complex representations of a finite group equals the number of its conjugacy classes.
+
+## Hint
+
+For (1), use the classification of normal subgroups (index $2$ implies normal). For (4), two reflections $sr^a,sr^b$ generate $D_n$ iff $b-a$ is coprime to $n$. For (7)–(8), use the conjugacy classes computed earlier and orthogonality of characters.
+
+## Solution
+
+**1.** Index-$2$ subgroups are normal. By the normal subgroup classification, they are: $\langle r\rangle$ (always, index $2$), and if $n$ even, $\langle r^2,s\rangle$ and $\langle r^2,sr\rangle$ (each of index $2$). So for $n$ odd, the unique index-$2$ subgroup is $\langle r\rangle$; for $n$ even, there are exactly three index-$2$ subgroups.
+
+**2.** $D_n=\langle sr^a,sr^b\rangle$ for any two reflections with $a\not\equiv b\pmod n$. Indeed $(sr^a)(sr^b)=r^{b-a}$, so the product generates a rotation subgroup; together with one reflection we get all of $D_n$.
+
+**3.** $(sr^a)(sr^b)=r^{b-a}\in\langle r\rangle$, a rotation.
+
+**4.** Pairs of reflections $\{sr^a,sr^b\}$ generate $D_n$ iff $\gcd(b-a,n)=1$ (so that $r^{b-a}$ generates $\langle r\rangle$); if $\gcd(b-a,n)>1$, they generate a proper dihedral subgroup.
+
+**5.** The standard $2$-dimensional real representation: $r\mapsto\begin{pmatrix}\cos(2\pi/n)&-\sin(2\pi/n)\\\sin(2\pi/n)&\cos(2\pi/n)\end{pmatrix}$, $s\mapsto\begin{pmatrix}1&0\\0&-1\end{pmatrix}$. It is faithful and irreducible over $\mathbb R$ (the rotation has no real eigenvector for $n\ge3$).
+
+**6.** One-dimensional complex representations: $D_n^{\mathrm{ab}}\cong C_2$ ($n$ odd) or $C_2\times C_2$ ($n$ even). So there are $2$ one-dimensional representations for $n$ odd and $4$ for $n$ even.
+
+**7. Character table of $D_3$.** Classes: $\{e\}$, $\{r,r^2\}$, $\{s,sr,sr^2\}$ (sizes $1,2,3$). Irreducibles:
+\begin{center}
+\begin{tabular}{c|ccc}
+ & $e$ & $r$ & $s$\\\hline
+$\chi_1$ & $1$ & $1$ & $1$\\
+$\chi_2$ & $1$ & $1$ & $-1$\\
+$\chi_3$ & $2$ & $-1$ & $0$
+\end{tabular}
+\end{center}
+
+**8. Character table of $D_4$.** Classes: $\{e\}$, $\{r^2\}$, $\{r,r^3\}$, $\{s,sr^2\}$, $\{sr,sr^3\}$ (sizes $1,1,2,2,2$). Irreducibles:
+\begin{center}
+\begin{tabular}{c|ccccc}
+ & $e$ & $r^2$ & $r$ & $s$ & $sr$\\\hline
+$\chi_1$ & $1$ & $1$ & $1$ & $1$ & $1$\\
+$\chi_2$ & $1$ & $1$ & $1$ & $-1$ & $-1$\\
+$\chi_3$ & $1$ & $1$ & $-1$ & $1$ & $-1$\\
+$\chi_4$ & $1$ & $1$ & $-1$ & $-1$ & $1$\\
+$\chi_5$ & $2$ & $-2$ & $0$ & $0$ & $0$
+\end{tabular}
+\end{center}
+
+**9.** The number of irreducible complex representations equals the number of conjugacy classes: $\frac{n+3}{2}$ for $n$ odd and $\frac{n}{2}+3$ for $n$ even.
+
+**10.** This is a standard theorem in representation theory: the number of irreducible complex representations equals the number of conjugacy classes for any finite group.
+
+**Conclusion.** Index-$2$ subgroups are exactly $\langle r\rangle$ (and, for even $n$, $\langle r^2,s\rangle$, $\langle r^2,sr\rangle$); $D_n$ is generated by two reflections $sr^a,sr^b$ iff $\gcd(b-a,n)=1$; the product of two reflections is a rotation; and the representation theory of $D_n$ is governed by its conjugacy classes, with character tables as given for $D_3$ and $D_4$.
 
 @@@ groups-general-linear.md
 ---
@@ -7613,7 +8503,7 @@ title: The general linear group GL(n,ℝ)
 category: algebra/groups/concrete-groups
 level: l1
 difficulty: 3
-order: 31
+order: 48
 tags: general linear group, matrices, invertibility
 date: 2026-11-03
 ---
@@ -7648,7 +8538,7 @@ title: The special linear group SL(n,ℝ)
 category: algebra/groups/concrete-groups
 level: l1
 difficulty: 4
-order: 32
+order: 48
 tags: special linear group, determinant, normal subgroup, quotient
 date: 2026-11-03
 ---
@@ -7679,7 +8569,7 @@ title: The order of GL(n,𝔽p)
 category: algebra/groups/concrete-groups
 level: m1
 difficulty: 4
-order: 33
+order: 49
 tags: general linear group, finite field, order, counting
 date: 2026-11-03
 ---
@@ -7716,7 +8606,7 @@ title: The free group on two generators
 category: algebra/groups/concrete-groups
 level: m1
 difficulty: 4
-order: 34
+order: 50
 tags: free group, universal property, generators, quotients
 date: 2026-11-03
 ---
@@ -7751,7 +8641,7 @@ title: Group actions and orbits
 category: algebra/groups/actions-sylow
 level: m1
 difficulty: 4
-order: 35
+order: 51
 tags: group action, orbit, stabilizer, orbit-stabilizer theorem
 date: 2026-11-03
 ---
@@ -7787,7 +8677,7 @@ title: Burnside's lemma and necklace counting
 category: algebra/groups/actions-sylow
 level: m1
 difficulty: 5
-order: 36
+order: 52
 tags: Burnside lemma, group action, counting, necklaces
 date: 2026-11-03
 ---
@@ -7825,7 +8715,7 @@ title: The class equation
 category: algebra/groups/actions-sylow
 level: m1
 difficulty: 5
-order: 37
+order: 53
 tags: class equation, conjugacy, center, p-group
 date: 2026-11-03
 ---
@@ -7861,7 +8751,7 @@ title: Groups of order p² are abelian
 category: algebra/groups/actions-sylow
 level: m1
 difficulty: 5
-order: 38
+order: 54
 tags: p-group, abelian, center, classification
 date: 2026-11-03
 ---
@@ -7894,7 +8784,7 @@ title: Cauchy's theorem for groups
 category: algebra/groups/actions-sylow
 level: olympiad
 difficulty: 4
-order: 39
+order: 55
 tags: Cauchy theorem, prime order, existence, class equation
 date: 2026-11-03
 ---
@@ -7923,7 +8813,7 @@ title: Sylow's first theorem
 category: algebra/groups/actions-sylow
 level: m1
 difficulty: 5
-order: 40
+order: 56
 tags: Sylow, p-subgroup, existence, induction
 date: 2026-11-03
 ---
@@ -7957,7 +8847,7 @@ title: Groups of order 45 via Sylow's theorems
 category: algebra/groups/actions-sylow
 level: m1
 difficulty: 5
-order: 41
+order: 57
 tags: Sylow, congruence, normal subgroup, classification
 date: 2026-11-03
 ---
@@ -7994,7 +8884,7 @@ title: Abelian groups of order 12
 category: algebra/groups/actions-sylow
 level: m1
 difficulty: 5
-order: 42
+order: 58
 tags: abelian group, structure theorem, decomposition, classification
 date: 2026-11-03
 ---
