@@ -7630,7 +7630,7 @@ $$sr^{k+1}=(sr^k)r=r^{-k}sr=r^{-k}r^{-1}s=r^{-(k+1)}s.$$
 
 @@@ groups-dihedral-d3-full.md
 ---
-title: The dihedral group $D_3$ in full detail
+title: The dihedral group D3 in full detail
 category: algebra/groups/concrete-groups
 level: l1
 difficulty: 4
@@ -7645,15 +7645,14 @@ Consider
 $$D_3=\langle r,s\mid r^3=s^2=e,\ srs=r^{-1}\rangle.$$
 
 1. List all elements of $D_3$.
-2. Construct its multiplication table.
-3. Determine the order of each element.
-4. Find all elements of order $2$ and order $3$.
-5. Show that $D_3$ is isomorphic to the symmetric group $S_3$.
-6. Find an explicit isomorphism between $D_3$ and $S_3$.
-7. Determine the conjugacy classes of $D_3$.
-8. Determine all subgroups of $D_3$.
-9. Identify all normal subgroups of $D_3$.
-10. Determine the center $Z(D_3)$.
+2. Determine the order of each element.
+3. Find all elements of order $2$ and order $3$.
+4. Show that $D_3$ is isomorphic to the symmetric group $S_3$.
+5. Find an explicit isomorphism between $D_3$ and $S_3$.
+6. Determine the conjugacy classes of $D_3$.
+7. Determine all subgroups of $D_3$.
+8. Identify all normal subgroups of $D_3$.
+9. Determine the center $Z(D_3)$.
 
 ## Hint
 
@@ -7663,35 +7662,21 @@ The elements are $\{e,r,r^2,s,sr,sr^2\}$. Use $sr^k=r^{-k}s$ for the table. For 
 
 **1.** The elements are $D_3=\{e,r,r^2,s,sr,sr^2\}$.
 
-**2. Multiplication table.**
-\begin{center}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{c|cccccc}
-$\cdot$ & $e$ & $r$ & $r^2$ & $s$ & $sr$ & $sr^2$\\\hline
-$e$  & $e$  & $r$  & $r^2$ & $s$  & $sr$  & $sr^2$\\
-$r$  & $r$  & $r^2$& $e$   & $sr^2$& $s$  & $sr$\\
-$r^2$& $r^2$& $e$  & $r$   & $sr$ & $sr^2$& $s$\\
-$s$  & $s$  & $sr$ & $sr^2$& $e$  & $r$   & $r^2$\\
-$sr$ & $sr$ & $sr^2$& $s$  & $r^2$& $e$   & $r$\\
-$sr^2$& $sr^2$& $s$ & $sr$  & $r$  & $r^2$ & $e$
-\end{tabular}
-\end{center}
+**2. Orders.** $\operatorname{ord}(e)=1$; $\operatorname{ord}(r)=\operatorname{ord}(r^2)=3$; $\operatorname{ord}(s)=\operatorname{ord}(sr)=\operatorname{ord}(sr^2)=2$.
 
-**3. Orders.** $\operatorname{ord}(e)=1$; $\operatorname{ord}(r)=\operatorname{ord}(r^2)=3$; $\operatorname{ord}(s)=\operatorname{ord}(sr)=\operatorname{ord}(sr^2)=2$.
+**3.** Elements of order $2$: $s,sr,sr^2$. Elements of order $3$: $r,r^2$.
 
-**4.** Elements of order $2$: $s,sr,sr^2$. Elements of order $3$: $r,r^2$.
+**4.** $|D_3|=6=|S_3|$ and $D_3$ is non-abelian; since $S_3$ is the unique non-abelian group of order $6$ up to isomorphism, $D_3\cong S_3$.
 
-**5.** $|D_3|=6=|S_3|$ and $D_3$ is non-abelian; since $S_3$ is the unique non-abelian group of order $6$ up to isomorphism, $D_3\cong S_3$.
+**5.** Explicit isomorphism: $r\mapsto(1\,2\,3)$, $s\mapsto(1\,2)$. Check: $(1\,2\,3)^3=e$, $(1\,2)^2=e$, $(1\,2)(1\,2\,3)(1\,2)=(1\,3\,2)=(1\,2\,3)^{-1}$.
 
-**6.** Explicit isomorphism: $r\mapsto(1\,2\,3)$, $s\mapsto(1\,2)$. Check: $(1\,2\,3)^3=e$, $(1\,2)^2=e$, $(1\,2)(1\,2\,3)(1\,2)=(1\,3\,2)=(1\,2\,3)^{-1}$.
+**6. Conjugacy classes.** $\{e\}$, $\{r,r^2\}$, $\{s,sr,sr^2\}$. Indeed $srs^{-1}=r^{-1}=r^2$; all reflections are conjugate ($r(sr^k)r^{-1}=sr^{k-2}$, which cycles through all three as $k$ varies).
 
-**7. Conjugacy classes.** $\{e\}$, $\{r,r^2\}$, $\{s,sr,sr^2\}$. Indeed $srs^{-1}=r^{-1}=r^2$; all reflections are conjugate ($r(sr^k)r^{-1}=sr^{k-2}$, which cycles through all three as $k$ varies).
+**7. Subgroups.** Order $1$: $\{e\}$. Order $2$: $\langle s\rangle,\langle sr\rangle,\langle sr^2\rangle$. Order $3$: $\langle r\rangle$. Order $6$: $D_3$. Total $6$ subgroups.
 
-**8. Subgroups.** Order $1$: $\{e\}$. Order $2$: $\langle s\rangle,\langle sr\rangle,\langle sr^2\rangle$. Order $3$: $\langle r\rangle$. Order $6$: $D_3$. Total $6$ subgroups.
+**8. Normal subgroups.** $\{e\}$, $\langle r\rangle$ (index $2$), and $D_3$. The three order-$2$ subgroups are not normal (conjugating $s$ by $r$ gives $sr^2\notin\langle s\rangle$).
 
-**9. Normal subgroups.** $\{e\}$, $\langle r\rangle$ (index $2$), and $D_3$. The three order-$2$ subgroups are not normal (conjugating $s$ by $r$ gives $sr^2\notin\langle s\rangle$).
-
-**10.** $Z(D_3)=\{e\}$ (no reflection is central since $r(sr^k)r^{-1}=sr^{k-2}\neq sr^k$ for $n=3$; no nontrivial rotation is central since $srs^{-1}=r^2\neq r$).
+**9.** $Z(D_3)=\{e\}$ (no reflection is central since $r(sr^k)r^{-1}=sr^{k-2}\neq sr^k$ for $n=3$; no nontrivial rotation is central since $srs^{-1}=r^2\neq r$).
 
 **Conclusion.** $D_3$ has $6$ elements with orders $1,2,2,2,3,3$; conjugacy classes $\{e\},\{r,r^2\},\{s,sr,sr^2\}$; $6$ subgroups of which $3$ are normal; trivial center; and $D_3\cong S_3$.
 
