@@ -7767,7 +7767,7 @@ $$\operatorname{ord}(r^k)=\frac{n}{\gcd(n,k)}.$$
 
 ## Hint
 
-Use $\langle r\rangle\cong C_n$ for (1). For (2) compute $(sr^k)^2$ using $sr^ks=r^{-k}$. For (5) count rotations of order $d$ via Euler's totient and add reflections when $d=2$.
+Use $\langle r\rangle\cong C_n$ for (1). For (5) count rotations of order $d$ via Euler's totient and add reflections when $d=2$.
 
 ## Solution
 
