@@ -9889,7 +9889,7 @@ date: 2026-11-03
 
 **2.** $P=X^2+X+1$ has no root in $\mathbb{F}_2$ ($P(0)=P(1)=1$), so it is irreducible and $F_4=\mathbb{F}_2[X]/(P)$ is a field with basis $1,x$ ($x=\bar X$): $F_4=\{0,1,x,x+1\}$, $4=2^2$ elements. In it $x^2=x+1$ (as $x^2+x+1=0$ and $-1=1$). Multiplication:
 $$
-\begin{aligned}
+\begin{aligned}{ccc}
 \times \, & \, x \, & \, x+1 \\
 -- & -- & -- \\
 x \, & \, x+1 \, & \, 1 \\
