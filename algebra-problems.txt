@@ -7681,11 +7681,9 @@ The elements are $D_3=\{e,r,r^2,s,sr,sr^2\}$.
 
 **Conclusion.** $D_3$ has $6$ elements with orders $1,2,2,2,3,3$; conjugacy classes $\{e\},\{r,r^2\},\{s,sr,sr^2\}$; $6$ subgroups of which $3$ are normal; trivial center; and $D_3\cong S_3$.
 
----
-
 @@@ groups-dihedral-d4-full.md
 ---
-title: The dihedral group $D_4$ in full detail
+title: The dihedral group D4 in full detail
 category: algebra/groups/concrete-groups
 level: l1
 difficulty: 4
@@ -7742,13 +7740,9 @@ $$\{e\},\quad\{r^2\},\quad\{r,r^3\},\quad\{s,sr^2\},\quad\{sr,sr^3\}.$$
 
 **10.** $D_4\not\cong Q_8$: $D_4$ has $5$ elements of order $2$, while $Q_8$ has exactly one ($-1$).
 
-**Conclusion.** $D_4$ has $8$ elements ($5$ of order $2$, $2$ of order $4$); $10$ subgroups, $6$ normal; center $\{e,r^2\}$; isomorphic to neither $D_3\times C_2$ nor $Q_8$.
-
----
-
 @@@ groups-dihedral-element-orders.md
 ---
-title: Orders of elements in $D_n$
+title: Orders of elements in Dn
 category: algebra/groups/concrete-groups
 level: l1
 difficulty: 3
@@ -7784,14 +7778,9 @@ Use $\langle r\rangle\cong C_n$ for (1). For (2) compute $(sr^k)^2$ using $sr^ks
 
 **4.** If $n$ odd: exactly $n$ elements of order $2$. If $n$ even: exactly $n+1$ (the $n$ reflections and $r^{n/2}$).
 
-**5.** For $d\mid n$, the number of elements of order $d$ is $\varphi(d)$ if $d>2$; if $d=2$, it is $\varphi(2)+[\text{$n$ even}]\cdot n$; more precisely:
-$$\#\{x:\operatorname{ord}(x)=d\}=
-\begin{cases}
-\varphi(d), & d>2,\ d\mid n,\\
-\varphi(2)=1, & d=2,\ n \text{ odd},\\
-\varphi(2)+1=2, & d=2,\ n\text{ even}.
-\end{cases}$$
-Wait: For $d=2$ and $n$ even, the rotations of order $2$ are just $r^{n/2}$ (one element), and there are $n$ reflections; total $n+1$. For $n$ odd, there are $n$ reflections and no rotation of order $2$; but $n$ may be $>1$, so $n$ elements of order $2$, not $\varphi(2)=1$. Correct formula: for $d=2$, number is $n$ if $n$ odd, $n+1$ if $n$ even. For odd $d>1$, number is $\varphi(d)$ (only rotations). For even $d>2$, number is $\varphi(d)$.
+**5.** Fix $d \in \mathbb{N}$ with $d\mid n$. For $d > 2$, the elements of order $d$ are the rotations $r^k$ where $gcd(n, k) = n/d$, and there are $\varphi(d)$ such elements (using Euler's totient function $\varphi$).
+
+For $d = 2$, there is at least one rotation of order $2$ (if $n$ is even, namely $r^{n/2}$) plus $n$ reflections $sr^k$ (each of order $2$): for $d=2$, number is $n$ if $n$ odd, $n+1$ if $n$ even. For $d>2$, number is $\varphi(d)$.
 
 **6.** Possible orders: divisors of $n$ (orders of rotations), and $2$ (reflections). If $n$ is even, $2$ is already a divisor of $n$. So the set of possible orders is $\{d: d\mid n\}\cup\{2\}$.
 
