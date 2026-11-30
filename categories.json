@@ -530,7 +530,34 @@
           "id": "rings-and-fields",
           "name": "Rings and fields",
           "description": "Rings, ideals, quotient rings, integral domains and field extensions.",
+          "subcategories": [
+            {
+          "id": "ring-basics",
+          "name": "The basics",
+          "description": "Rings and fields, Definition and Examples.",
           "subcategories": []
+        },
+             {
+          "id": "ideals-quotients",
+          "name": "Ideals and quotient ring",
+          "description": "Ideals, principal ideals, prime / maximal ideals, quotient rings,  Isomorphism Theorems, integral domains.",
+          "subcategories": []
+        }, 
+              {
+          "id": "polynomials",
+          "name": "Polynomial rings",
+          "description": "Polynomial rings, Euclidean division, GCD and irreducibility.",
+          "subcategories": []
+        }, 
+              {
+          "id": "arithmetic-and-extensions",
+          "name": "Arithmetic and Algebraic Extensions",
+          "description": "Fraction fields, field extension, algebraic numbers, irreducibility and Eisenstein criterion.",
+          "subcategories": []
+        } 
+          
+          ]
+          ]
         }
       ]
     },
