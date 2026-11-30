@@ -7792,7 +7792,7 @@ For $d = 2$, there is at least one rotation of order $2$ (if $n$ is even, namely
 
 @@@ groups-dihedral-subgroups.md
 ---
-title: Subgroups of $D_n$
+title: Subgroups of Dn
 category: algebra/groups/concrete-groups
 level: l1
 difficulty: 4
@@ -7803,7 +7803,8 @@ date: 2026-11-03
 
 ## Statement
 
-Let $H$ be a subgroup of $D_n$.
+Let $H$ be a subgroup of the dihedral group
+$$D_n=\langle r,s\mid r^n=s^2=e,\ srs=r^{-1}\rangle.$$
 
 1. Prove that if $H\subseteq\langle r\rangle$, then $H$ is cyclic.
 2. Prove that every subgroup of $\langle r\rangle$ has the form
@@ -7829,9 +7830,11 @@ For (3), intersect $H$ with the cyclic rotation subgroup. For (4), any reflectio
 
 **2.** Subgroups of $\langle r\rangle\cong C_n$ correspond bijectively to divisors $d\mid n$: $H=\langle r^d\rangle$ of order $n/d$.
 
-**3.** If $sr^k\in H$, then $H\cap\langle r\rangle$ is a subgroup of $\langle r\rangle$, hence equals $\langle r^d\rangle$ for some $d\mid n$.
+**3.**   $H\cap\langle r\rangle$ is a subgroup of $\langle r\rangle$, hence equals $\langle r^d\rangle$ for some $d\mid n$.
 
-**4.** Since $H$ contains $\langle r^d\rangle$ and the reflection $sr^k$, we have $H\supseteq\langle r^d,sr^k\rangle$. Conversely every element of $H$ is either a rotation (in $\langle r^d\rangle$) or a reflection $sr^j$; but $sr^j(sr^k)^{-1}=r^{k-j}\in H\cap\langle r\rangle=\langle r^d\rangle$, so $j\equiv k\pmod d$. Hence $H=\langle r^d,sr^k\rangle$.
+**4.** Since $H$ contains $\langle r^d\rangle$ and the reflection $sr^k$, we have $H\supseteq\langle r^d,sr^k\rangle$. Conversely every element of $H$ is either a rotation (in $\langle r^d\rangle$) or a reflection $sr^j$; but 
+$$ sr^j(sr^k)^{-1}=r^{k-j}\in H\cap\langle r\rangle=\langle r^d\rangle, $$
+so $j\equiv k\pmod d$. Hence $H=\langle r^d,sr^k\rangle$.
 
 **5.** By (1) and (4), every subgroup is either cyclic (if it contains only rotations) or of the form $\langle r^d,sr^k\rangle$, which is dihedral of order $2n/d$ (isomorphic to $D_{n/d}$).
 
