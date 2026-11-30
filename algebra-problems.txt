@@ -7866,7 +7866,7 @@ date: 2026-11-03
 ---
 
 ## Statement
-
+Let $$D_n=\langle r,s\mid r^n=s^2=e,\ srs=r^{-1}\rangle.$$
 1. Prove that
 $$sr^ks=r^{-k}.$$
 2. Show that the conjugacy class of $r^k$ is
@@ -7886,7 +7886,9 @@ Conjugation by a rotation fixes every rotation; conjugation by a reflection send
 
 **1.** From $srs=r^{-1}$, multiply left by $s$: $rs=sr^{-1}$. Then $sr^ks=r^{-k}$ by induction (each factor $srs$ contributes $r^{-1}$).
 
-**2.** Conjugating $r^k$ by a rotation gives $r^k$; conjugating by a reflection $sr^j$ gives $(sr^j)r^k(sr^j)^{-1}=sr^j r^k r^{-j}s=sr^ks=r^{-k}$. Hence the conjugacy class of $r^k$ is $\{r^k,r^{-k}\}$ (a singleton if $r^k=r^{-k}$, i.e., if $n\mid 2k$).
+**2.** Conjugating $r^k$ by a rotation gives $r^k$; conjugating by a reflection $sr^j$ gives 
+$$ (sr^j)r^k(sr^j)^{-1}=sr^j r^k r^{-j}s=sr^ks=r^{-k}. $$
+Hence the conjugacy class of $r^k$ is $\{r^k,r^{-k}\}$ (a singleton if $r^k=r^{-k}$, i.e., if $n\mid 2k$).
 
 **3. $n$ odd.** Classes: $\{e\}$; $\{r^k,r^{-k}\}$ for $k=1,\dots,(n-1)/2$ (each of size $2$); and the set of all $n$ reflections $\{sr^j:0\le j<n\}$ (one class of size $n$). Total: $1+\frac{n-1}{2}+1=\frac{n+3}{2}$ classes.
 
@@ -7900,7 +7902,10 @@ $D_6$ ($n=6$ even): $\{e\},\{r^3\},\{r,r^5\},\{r^2,r^4\},\{s,r^2s,r^4s\},\{rs,r^
 
 **7. Class equation.** For $n$ odd: $2n=1+\frac{n-1}{2}\cdot2+n$. For $n$ even: $2n=1+1+(\frac{n}{2}-1)\cdot2+\frac{n}{2}+\frac{n}{2}$.
 
-**Conclusion.** Rotations $r^k$ are conjugate to $r^{-k}$; reflections form one class when $n$ is odd and two classes (even and odd exponents) when $n$ is even; class counts are $\frac{n+3}{2}$ and $\frac{n}{2}+3$.
+**Conclusion.** 
+For a finite group $G$, the class equation expresses the order of $G$ as the size of its  conjugacy classes:
+$$\vert{}G\vert{} = \sum_{\text{distinct classes}} \vert{}\text{Cl}(x_i)\vert{},$$
+where $\text{Cl}(x_i) = \{g x_i g^{-1} : g \in G\}$. Observe that $\text{Cl}(x_i) = \{x_i\}$ if and only if $x_i$ belongs to the center of $G$. 
 
 @@@ groups-dihedral-center.md
 ---
