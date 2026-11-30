@@ -7656,11 +7656,12 @@ $$D_3=\langle r,s\mid r^3=s^2=e,\ srs=r^{-1}\rangle.$$
 
 ## Hint
 
-The elements are $\{e,r,r^2,s,sr,sr^2\}$. Use $sr^k=r^{-k}s$ for the table. For the isomorphism, send $r\mapsto(1\,2\,3)$, $s\mapsto(1\,2)$. A subgroup of index $2$ is normal; the center consists of elements commuting with both $r$ and $s$.
+The elements are $\{e,r,r^2,s,sr,sr^2\}$. For the isomorphism, send $r\mapsto(1\,2\,3)$, $s\mapsto(1\,2)$. A subgroup of index $2$ is normal; the center consists of elements commuting with both $r$ and $s$.
 
 ## Solution
 
-**1.** The elements are $D_3=\{e,r,r^2,s,sr,sr^2\}$.
+**1.** Using $sr=r^{-1}s = r^2 s$, any $x \in D_3$ can be written as $x = r^{\alpha} s^{\beta}$ where $\alpha \in  \{0,1,2\}$ and $\beta \in \{0,1\}$. 
+The elements are $D_3=\{e,r,r^2,s,sr,sr^2\}$.
 
 **2. Orders.** $\operatorname{ord}(e)=1$; $\operatorname{ord}(r)=\operatorname{ord}(r^2)=3$; $\operatorname{ord}(s)=\operatorname{ord}(sr)=\operatorname{ord}(sr^2)=2$.
 
