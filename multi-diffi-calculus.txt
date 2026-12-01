@@ -2115,7 +2115,7 @@ The difference quotient $\dfrac{\varphi(x)-\pi}{x-\pi}\sim6^{1/3}(x-\pi)^{-2/3}\
 **Remark.** This is the picture of an inverse function at a critical point of $h$: the graph of $\varphi$ is the graph of $h$ reflected in the line $y=x$, and $h$ has horizontal tangents at $y=\pi+2k\pi$, which become vertical tangents for $\varphi$.
 @@@ dc-imp-004-an-exponential-equation-near-zero-one.md
 ---
-title: The curve e^{xy} + x + y = 2 near (0, 1)
+title: The curve exp(xy) + x + y = 2 near (0, 1)
 category: calculus/multivariable/diff-calculus/dc-implicit-function
 level: l2
 difficulty: 2
