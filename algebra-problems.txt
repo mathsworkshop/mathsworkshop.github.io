@@ -7635,7 +7635,7 @@ category: algebra/groups/concrete-groups
 level: l1
 difficulty: 4
 order: 31
-tags: dihedral group, S3, multiplication table, conjugacy classes, subgroups, center
+tags: dihedral group, S3, conjugacy classes, subgroups, center
 date: 2026-11-03
 ---
 
