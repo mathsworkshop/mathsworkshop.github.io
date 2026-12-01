@@ -188,7 +188,7 @@ $$h(x,y)=\bigl((x+y)^2-xy,\;e^{(x+y)xy}\bigr)=\bigl(x^2+xy+y^2,\;e^{x^2y+xy^2}\b
 **Remark.** Along a curve $\gamma:\mathbb{R}\to\mathbb{R}^n$, the chain rule gives $(f\circ\gamma)'(t)=Df(\gamma(t))\gamma'(t)$. For $f:\mathbb{R}^n\to\mathbb{R}$ this is $\langle\nabla f(\gamma(t)),\gamma'(t)\rangle$, the formula behind the mean value theorem along segments (problem 006).
 @@@ dc-mvi-005-differentials-of-norms-and-quadratic-forms.md
 ---
-title: Differentials of ||x||^2, ||x|| and <Ax, x>
+title: Differentials of ||x||², ||x|| and <Ax, x>
 category: calculus/multivariable/diff-calculus/dc-mean-value-inequality
 level: l2
 difficulty: 2
@@ -738,7 +738,7 @@ This is quadratic convergence (since $x_n\ge1$, $e_{n+1}\le\frac12e_n^2$). From 
 **Remark.** This is Newton's method for $x^2-2=0$ (also called Heron's or the Babylonian method). Its $n$-dimensional analogue is problem 016.
 @@@ dc-mvi-018-the-taylor-lagrange-formula-in-several-variables.md
 ---
-title: The Taylor-Lagrange formula of order two in R^n
+title: The Taylor-Lagrange formula of order two in ℝⁿ
 category: calculus/multivariable/diff-calculus/dc-mean-value-inequality
 level: l2
 difficulty: 3
@@ -862,7 +862,7 @@ For $e=0.5$, $M=1$: $E'(1)=\frac1{1-0.5\cos1.4987}=\frac1{1-0.0360}=1.037$.
 **Remark.** This equation relates the mean anomaly $M$ and the eccentric anomaly $E$ of a planet on an elliptic orbit of eccentricity $e$; the contraction constant is the eccentricity $e$, which is why the iteration converges well for almost circular orbits.
 @@@ dc-mvi-021-lipschitz-estimates-for-matrix-maps.md
 ---
-title: Lipschitz estimates for X |-> X^2 and X |-> X^(-1) on matrices
+title: Lipschitz estimates on matrices
 category: calculus/multivariable/diff-calculus/dc-mean-value-inequality
 level: l3
 difficulty: 3
@@ -1096,7 +1096,7 @@ At $(1,0)$ this is $I$, and $DE(0,0)=I$. At $(-1,0)$ it is $-I$, and $DE(0,\pi)=
 **Remark.** $E$ is a covering map $\mathbb{R}^2\to\mathbb{R}^2\setminus\{0\}$, with deck group $2\pi\mathbb{Z}$. Restricting to a strip $\mathbb{R}\times(y_0,y_0+2\pi)$ gives a diffeomorphism onto the plane minus a ray: this is the choice of a *branch* of the logarithm.
 @@@ dc-inv-004-the-squaring-map-in-the-plane.md
 ---
-title: The map (x^2 - y^2, 2xy): a local diffeomorphism except at the origin
+title: The map (x² - y², 2xy): a local diffeomorphism except at the origin
 category: calculus/multivariable/diff-calculus/dc-inverse-function
 level: l2
 difficulty: 2
